@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respirophasic Echo Variation | Constrictive vs Restrictive</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   THEME VARIABLES
+═══════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg:        #090c12;
+  --surface:   #0f1520;
+  --surface2:  #141c2e;
+  --surface3:  #192236;
+  --border:    #1d2b44;
+  --border2:   #253254;
+  --text:      #cfd9e8;
+  --text-mid:  #7a8fa8;
+  --text-dim:  #3d526e;
+  --text-inv:  #090c12;
+  --accent-n:  #00c9a7;
+  --accent-cp: #f5a623;
+  --accent-rc: #e05c7f;
+  --accent4:   #4fa3e0;
+  --accent5:   #9b7fe8;
+  --glow-n:    rgba(0,201,167,0.15);
+  --glow-cp:   rgba(245,166,35,0.15);
+  --glow-rc:   rgba(224,92,127,0.15);
+  --waveform:  #05090f;
+  --heading:   'Lora', serif;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'DM Sans', sans-serif;
+  --shadow:    0 4px 24px rgba(0,0,0,0.5);
+  --insp-bg:   rgba(79,163,224,0.12);
+  --exp-bg:    rgba(200,100,60,0.12);
+  --insp-c:    #4fa3e0;
+  --exp-c:     #e07a50;
+}
+[data-theme="morning"] {
+  --bg:        #faf7f2;
+  --surface:   #ffffff;
+  --surface2:  #f5f0e8;
+  --surface3:  #ede7d9;
+  --border:    #ddd4c0;
+  --border2:   #c9bca5;
+  --text:      #2a1f0e;
+  --text-mid:  #6b5c42;
+  --text-dim:  #b8a88a;
+  --text-inv:  #faf7f2;
+  --accent-n:  #00897b;
+  --accent-cp: #c17800;
+  --accent-rc: #c02550;
+  --accent4:   #1565c0;
+  --accent5:   #6a3db8;
+  --glow-n:    rgba(0,137,123,0.1);
+  --glow-cp:   rgba(193,120,0,0.1);
+  --glow-rc:   rgba(192,37,80,0.1);
+  --waveform:  #f5f0e8;
+  --heading:   'Lora', serif;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'DM Sans', sans-serif;
+  --shadow:    0 4px 24px rgba(0,0,0,0.08);
+  --insp-bg:   rgba(21,101,192,0.08);
+  --exp-bg:    rgba(200,80,30,0.08);
+  --insp-c:    #1565c0;
+  --exp-c:     #b84020;
+}
+
+/* ═══════════════════════════════════════
+   GLOBAL RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.65;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+a { color: var(--accent4); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 40px;
+  position: sticky; top: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, border-color 0.3s;
+}
+.hdr-title h1 {
+  font-family: var(--heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.hdr-title p {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 1px;
+}
+.hdr-controls {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.ctrl-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  background: var(--surface2);
+  color: var(--text-mid);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ctrl-btn:hover { border-color: var(--accent4); color: var(--accent4); }
+.ctrl-btn.active { background: var(--glow-n); border-color: var(--accent-n); color: var(--accent-n); }
+.ctrl-btn.anim-on { background: var(--glow-cp); border-color: var(--accent-cp); color: var(--accent-cp); }
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; flex-shrink: 0;
+}
+.ctrl-btn.anim-on .pulse-dot { animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.badge-row { display:flex; gap:6px; flex-wrap:wrap; }
+.badge {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.badge-n  { color: var(--accent-n);  border-color: var(--accent-n);  background: var(--glow-n); }
+.badge-cp { color: var(--accent-cp); border-color: var(--accent-cp); background: var(--glow-cp); }
+.badge-rc { color: var(--accent-rc); border-color: var(--accent-rc); background: var(--glow-rc); }
+
+/* ═══════════════════════════════════════
+   SIDE NAV
+═══════════════════════════════════════ */
+.side-nav {
+  position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px; z-index: 100;
+}
+.sdot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border2); cursor: pointer;
+  transition: all 0.2s; border: 1px solid transparent;
+  position: relative;
+}
+.sdot:hover, .sdot.active { background: var(--accent4); width: 9px; height: 9px; }
+.sdot::after {
+  content: attr(data-label);
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  background: var(--surface2); padding: 2px 8px; border-radius: 3px;
+  font-family: var(--mono); font-size: 0.62rem; white-space: nowrap;
+  color: var(--text); border: 1px solid var(--border2);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.sdot:hover::after { opacity: 1; }
+
+/* ═══════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════ */
+main { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+.section { margin-bottom: 52px; scroll-margin-top: 80px; }
+.section-hdr {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 24px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-hdr h2 {
+  font-family: var(--heading);
+  font-size: 1.35rem; font-weight: 600;
+  color: var(--text);
+}
+.sec-num {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+/* ═══════════════════════════════════════
+   TABS
+═══════════════════════════════════════ */
+.tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.tab-btn {
+  padding: 11px 26px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.t-n  { color: var(--accent-n);  border-bottom-color: var(--accent-n); }
+.tab-btn.t-cp { color: var(--accent-cp); border-bottom-color: var(--accent-cp); }
+.tab-btn.t-rc { color: var(--accent-rc); border-bottom-color: var(--accent-rc); }
+.tab-panel { display: none; padding-top: 20px; }
+.tab-panel.active { display: block; }
+
+/* ═══════════════════════════════════════
+   PARAM CARDS
+═══════════════════════════════════════ */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+.pcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+.pcard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 3px; height: 100%;
+}
+.pcard.n::before  { background: var(--accent-n); }
+.pcard.cp::before { background: var(--accent-cp); }
+.pcard.rc::before { background: var(--accent-rc); }
+
+.plabel {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.pcard.n  .plabel { color: var(--accent-n); }
+.pcard.cp .plabel { color: var(--accent-cp); }
+.pcard.rc .plabel { color: var(--accent-rc); }
+
+.ptitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+.pbody {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+.pbody strong { color: var(--text); font-weight: 500; }
+
+.finding {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  line-height: 1.65;
+}
+.finding.n  { background: var(--glow-n);  border-left: 3px solid var(--accent-n);  color: var(--accent-n); }
+.finding.cp { background: var(--glow-cp); border-left: 3px solid var(--accent-cp); color: var(--accent-cp); }
+.finding.rc { background: var(--glow-rc); border-left: 3px solid var(--accent-rc); color: var(--accent-rc); }
+
+/* ═══════════════════════════════════════
+   WAVEFORM CONTAINERS
+═══════════════════════════════════════ */
+.waveform-wrap {
+  background: var(--waveform);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 16px 10px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.wv-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.resp-bar {
+  height: 5px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface3);
+}
+.resp-cursor {
+  position: absolute;
+  top: 0; left: 0;
+  width: 12px; height: 100%;
+  border-radius: 3px;
+  background: var(--insp-c);
+  transition: background 0.1s;
+}
+.resp-labels {
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.55rem;
+  color: var(--text-dim); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.wv-svg { width: 100%; display: block; }
+
+/* ═══════════════════════════════════════
+   RESPIRATORY BADGES
+═══════════════════════════════════════ */
+.insp-b, .exp-b {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.6rem;
+  padding: 2px 7px; border-radius: 2px;
+  font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.insp-b { background: var(--insp-bg); color: var(--insp-c); border: 1px solid; }
+.exp-b  { background: var(--exp-bg);  color: var(--exp-c);  border: 1px solid; }
+
+/* ═══════════════════════════════════════
+   PHYSIOLOGY BLOCKS
+═══════════════════════════════════════ */
+.phys-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.phys-block h3 {
+  font-family: var(--heading);
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.flow-chain {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin: 8px 0; font-size: 0.78rem;
+}
+.fn { padding: 4px 10px; border-radius: 3px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-size: 0.76rem; }
+.fa { color: var(--text-dim); font-family: var(--mono); }
+.fn.hl-n  { border-color: var(--accent-n);  color: var(--accent-n);  background: var(--glow-n); }
+.fn.hl-cp { border-color: var(--accent-cp); color: var(--accent-cp); background: var(--glow-cp); }
+.fn.hl-rc { border-color: var(--accent-rc); color: var(--accent-rc); background: var(--glow-rc); }
+
+/* ═══════════════════════════════════════
+   CALLOUTS
+═══════════════════════════════════════ */
+.callout {
+  background: rgba(79,163,224,0.06);
+  border-left: 3px solid var(--accent4);
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  margin: 12px 0;
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+.callout-head {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent4);
+  display: block;
+  margin-bottom: 5px;
+}
+.key-box {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  background: var(--surface);
+}
+.key-box h4 {
+  font-family: var(--mono);
+  font-size: 0.65rem; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 8px;
+}
+.key-box p { font-size: 0.83rem; color: var(--text); line-height: 1.7; }
+.key-box strong { font-weight: 600; }
+.key-box.cp { border-color: rgba(245,166,35,0.3); }
+.key-box.cp h4 { color: var(--accent-cp); }
+.key-box.cp strong { color: var(--accent-cp); }
+.key-box.rc { border-color: rgba(224,92,127,0.3); }
+.key-box.rc h4 { color: var(--accent-rc); }
+.key-box.rc strong { color: var(--accent-rc); }
+
+/* ═══════════════════════════════════════
+   TABLES
+═══════════════════════════════════════ */
+.ctable {
+  width: 100%; border-collapse: collapse; font-size: 0.8rem;
+  overflow-x: auto; display: block;
+}
+.ctable thead th {
+  font-family: var(--mono); font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 10px 14px; text-align: left;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.ctable th.cn { color: var(--accent-n); }
+.ctable th.ccp { color: var(--accent-cp); }
+.ctable th.crc { color: var(--accent-rc); }
+.ctable td {
+  padding: 8px 14px; vertical-align: top;
+  border-bottom: 1px solid rgba(30,40,64,0.4);
+  color: var(--text-mid); line-height: 1.5;
+  transition: background 0.2s;
+}
+.ctable td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+.ctable tr:hover td { background: rgba(255,255,255,0.02); }
+.vn  { color: var(--accent-n);  font-family: var(--mono); font-size: 0.76rem; }
+.vcp { color: var(--accent-cp); font-family: var(--mono); font-size: 0.76rem; }
+.vrc { color: var(--accent-rc); font-family: var(--mono); font-size: 0.76rem; }
+.vkey { font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   DIAGNOSTIC ALGORITHM
+═══════════════════════════════════════ */
+.algo-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 24px;
+  overflow-x: auto;
+}
+.algo-title {
+  font-family: var(--mono); font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-dim); margin-bottom: 16px;
+}
+.algo-node {
+  padding: 8px 14px; border-radius: 4px;
+  text-align: center; font-size: 0.78rem;
+  font-weight: 500;
+}
+.algo-node.root { background: var(--surface3); border: 1px solid var(--border2); color: var(--text); }
+.algo-node.cp   { background: var(--glow-cp); border: 1px solid var(--accent-cp); color: var(--accent-cp); font-weight: 600; }
+.algo-node.mixed{ background: rgba(155,127,232,0.1); border: 1px solid var(--accent5); color: var(--accent5); font-weight: 600; }
+.algo-node.rc   { background: var(--glow-rc); border: 1px solid var(--accent-rc); color: var(--accent-rc); font-weight: 600; }
+.algo-node.def  { background: var(--glow-cp); border: 2px solid var(--accent-cp); color: var(--accent-cp); font-weight: 700; }
+.algo-node.unlikely { background: var(--surface3); border: 1px solid var(--border); color: var(--text-dim); }
+
+/* ═══════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════ */
+.quiz-wrap { max-width: 860px; }
+.quiz-progress-wrap {
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-progress-bar {
+  flex: 1; height: 5px; background: var(--border);
+  border-radius: 3px; overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-n), var(--accent4));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.quiz-prog-label {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--text-dim); white-space: nowrap;
+}
+.score-display {
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--accent-n); font-weight: 600;
+}
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 24px;
+  transition: background 0.3s;
+}
+.quiz-num {
+  font-family: var(--mono); font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-dim); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.quiz-topic {
+  padding: 2px 8px; border-radius: 2px;
+  background: var(--surface3);
+  font-size: 0.6rem;
+}
+.quiz-q {
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--text); margin-bottom: 18px;
+  line-height: 1.6;
+}
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.quiz-opt {
+  padding: 11px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  background: var(--surface2);
+  transition: all 0.2s;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.quiz-opt:hover:not(.disabled) { border-color: var(--accent4); color: var(--text); background: var(--surface3); }
+.quiz-opt.correct { border-color: var(--accent-n); color: var(--accent-n); background: var(--glow-n); }
+.quiz-opt.wrong   { border-color: var(--accent-rc); color: var(--accent-rc); background: var(--glow-rc); opacity: 0.7; }
+.quiz-opt.disabled { cursor: default; }
+.opt-letter {
+  font-family: var(--mono); font-size: 0.7rem;
+  font-weight: 600; flex-shrink: 0; padding-top: 2px;
+}
+.quiz-explain {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px; padding: 14px 16px;
+  font-size: 0.82rem; line-height: 1.7;
+  color: var(--text); margin-top: 12px;
+  display: none;
+}
+.quiz-explain.show { display: block; }
+.explain-head {
+  font-family: var(--mono); font-size: 0.6rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent4); margin-bottom: 6px;
+}
+.quiz-nav {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 16px; gap: 10px;
+}
+.qbtn {
+  padding: 9px 20px;
+  border-radius: 3px;
+  font-family: var(--mono); font-size: 0.7rem;
+  font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.07em; cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--text-mid);
+}
+.qbtn:hover { border-color: var(--accent4); color: var(--accent4); }
+.qbtn.primary { background: var(--glow-n); border-color: var(--accent-n); color: var(--accent-n); }
+.qbtn.primary:hover { background: var(--accent-n); color: var(--text-inv); }
+.quiz-complete {
+  text-align: center; padding: 40px 24px;
+  display: none;
+}
+.quiz-complete.show { display: block; }
+.final-score {
+  font-family: var(--heading); font-size: 3rem; font-weight: 600;
+  margin-bottom: 8px;
+}
+.final-label {
+  font-size: 0.9rem; color: var(--text-mid); margin-bottom: 24px;
+}
+
+/* ═══════════════════════════════════════
+   SENSITIVITY TABLE
+═══════════════════════════════════════ */
+.sn-table {
+  width: 100%; border-collapse: collapse; font-size: 0.78rem;
+  margin-top: 12px;
+}
+.sn-table th {
+  font-family: var(--mono); font-size: 0.6rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 8px 12px; background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mid);
+}
+.sn-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(30,40,64,0.3);
+  vertical-align: top; color: var(--text-mid);
+  transition: background 0.2s;
+}
+.sn-table td:first-child { color: var(--text); font-weight: 500; }
+.sn-table tr:hover td { background: rgba(255,255,255,0.02); }
+.sn-table .sn-val { font-family: var(--mono); color: var(--accent4); }
+.sn-table .combo-row td { background: var(--glow-cp); }
+.sn-table .combo-row td { color: var(--accent-cp); font-weight: 500; }
+
+/* ═══════════════════════════════════════
+   HEMODYNAMICS SECTION
+═══════════════════════════════════════ */
+.hemo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px; margin-top: 16px;
+}
+.hemo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 18px 20px;
+}
+.hemo-card h4 {
+  font-family: var(--mono); font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent4); margin-bottom: 10px;
+}
+.hemo-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.hemo-row:last-child { border-bottom: none; }
+.hemo-label { color: var(--text-mid); }
+.hemo-val { font-family: var(--mono); font-size: 0.76rem; font-weight: 500; }
+.hemo-val.cp { color: var(--accent-cp); }
+.hemo-val.rc { color: var(--accent-rc); }
+.hemo-val.n  { color: var(--accent-n); }
+
+/* ═══════════════════════════════════════
+   REFS
+═══════════════════════════════════════ */
+.ref-list {
+  list-style: none; counter-reset: refs;
+  display: flex; flex-direction: column; gap: 7px; margin-top: 14px;
+}
+.ref-list li {
+  counter-increment: refs;
+  display: flex; gap: 10px;
+  font-size: 0.75rem; color: var(--text-mid); line-height: 1.6;
+}
+.ref-list li::before {
+  content: counter(refs, decimal-leading-zero) '.';
+  font-family: var(--mono); color: var(--text-dim);
+  min-width: 24px; padding-top: 1px; flex-shrink: 0;
+}
+.ref-list a { color: var(--accent4); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 860px) {
+  header { padding: 12px 16px; flex-wrap: wrap; }
+  main { padding: 20px 14px 60px; }
+  .side-nav { display: none; }
+  .pgrid { grid-template-columns: 1fr; }
+  .hdr-controls { order: 3; width: 100%; }
+}
+
+/* ═══════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════ */
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.label-mono {
+  font-family: var(--mono); font-size: 0.65rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-dim); margin-bottom: 10px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 16px;
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+  <div class="hdr-title">
+    <h1>Respirophasic Variation in Echocardiography</h1>
+    <p>Constrictive Pericarditis · Restrictive CMP · Normal Physiology · Board Review 2026</p>
+  </div>
+  <div class="hdr-controls">
+    <div class="badge-row">
+      <span class="badge badge-n">Normal</span>
+      <span class="badge badge-cp">CP</span>
+      <span class="badge badge-rc">RCMP</span>
+    </div>
+    <button class="ctrl-btn" id="animBtn" onclick="toggleAnimation()">
+      <span class="pulse-dot"></span>
+      <span id="animLabel">Animate Off</span>
+    </button>
+    <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">
+      ☀ Morning Mode
+    </button>
+  </div>
+</header>
+
+<!-- SIDE NAV -->
+<nav class="side-nav">
+  <div class="sdot active" data-label="Physiology" onclick="scrollTo('s0')"></div>
+  <div class="sdot" data-label="Parameters" onclick="scrollTo('s1')"></div>
+  <div class="sdot" data-label="Algorithm" onclick="scrollTo('s2')"></div>
+  <div class="sdot" data-label="Hemodynamics" onclick="scrollTo('s3')"></div>
+  <div class="sdot" data-label="Comparison" onclick="scrollTo('s4')"></div>
+  <div class="sdot" data-label="TDI / e'" onclick="scrollTo('s5')"></div>
+  <div class="sdot" data-label="Quiz" onclick="scrollTo('s6')"></div>
+  <div class="sdot" data-label="References" onclick="scrollTo('s7')"></div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════
+  §0 CORE PHYSIOLOGY
+═══════════════════════════════ -->
+<section class="section" id="s0">
+  <div class="section-hdr">
+    <span class="sec-num">00 /</span>
+    <h2>Core Respiratory–Cardiac Physiology</h2>
+  </div>
+
+  <div class="phys-block">
+    <h3>The Respiratory–Cardiac Pressure Interface</h3>
+    <p style="color:var(--text-mid); font-size:0.85rem; margin-bottom:18px; line-height:1.75;">
+      Spontaneous <span class="insp-b">Inspiration</span> generates a fall in intrathoracic pressure (ITP) of approximately −4 to −8 mmHg.
+      This pressure change acts on all intrathoracic structures — but the <em>degree to which it is transmitted to intracardiac chambers</em> is what fundamentally differs between the three conditions and drives all Doppler findings.
+    </p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:16px; margin-top:4px;">
+      <div>
+        <div style="font-family:var(--mono); font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-n); margin-bottom:8px;">Normal — Pressure Fully Transmitted</div>
+        <div class="flow-chain">
+          <div class="fn">↓ ITP (inspiration)</div>
+          <span class="fa">→</span>
+          <div class="fn">↓ PV pressure</div>
+          <span class="fa">→</span>
+          <div class="fn">↓ LA pressure</div>
+          <span class="fa">→</span>
+          <div class="fn hl-n">↓ MV E ~5–8%</div>
+        </div>
+        <div class="flow-chain" style="margin-top:6px;">
+          <div class="fn">↓ ITP</div>
+          <span class="fa">→</span>
+          <div class="fn">↑ Venous return to RA</div>
+          <span class="fa">→</span>
+          <div class="fn hl-n">↑ TV E ~10–15%</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-cp); margin-bottom:8px;">CP — Pressure Dissociation + Volume Coupling</div>
+        <div class="flow-chain">
+          <div class="fn">Rigid pericardium</div>
+          <span class="fa">→</span>
+          <div class="fn hl-cp">ITP NOT transmitted to LA</div>
+          <span class="fa">→</span>
+          <div class="fn">↓ PV→LA gradient</div>
+          <span class="fa">→</span>
+          <div class="fn hl-cp">MV E ↓ &gt;25%</div>
+        </div>
+        <div class="flow-chain" style="margin-top:6px;">
+          <div class="fn">Fixed pericardial volume</div>
+          <span class="fa">→</span>
+          <div class="fn">↑ RV fill (insp.)</div>
+          <span class="fa">→</span>
+          <div class="fn hl-cp">Septal shift → LV</div>
+          <span class="fa">→</span>
+          <div class="fn hl-cp">TV E ↑ &gt;40%</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-rc); margin-bottom:8px;">RCMP — Transmitted but Ineffective</div>
+        <div class="flow-chain">
+          <div class="fn">↓ ITP (inspiration)</div>
+          <span class="fa">→</span>
+          <div class="fn">Transmitted to chambers</div>
+          <span class="fa">→</span>
+          <div class="fn hl-rc">Stiff myocardium</div>
+          <span class="fa">→</span>
+          <div class="fn hl-rc">MV E change &lt;10%</div>
+        </div>
+        <div class="flow-chain" style="margin-top:6px;">
+          <div class="fn">Very high LVEDP/RVEDP</div>
+          <span class="fa">→</span>
+          <div class="fn">Steep P-V curve</div>
+          <span class="fa">→</span>
+          <div class="fn hl-rc">No IV dependence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDIAC DIAGRAM SVG -->
+  <div class="phys-block">
+    <h3>Pericardial Constraint and Ventricular Interdependence</h3>
+    <p style="color:var(--text-mid); font-size:0.83rem; margin-bottom:16px; line-height:1.75;">
+      In CP, the non-compliant pericardium creates a fixed total cardiac volume. Inspiratory RV filling forces a leftward septal shift, compressing the LV — enhanced ventricular interdependence. In RCMP, the pericardium is normal and compliant; both ventricles respond in parallel to respiratory changes without interdependence.
+    </p>
+    <svg viewBox="0 0 760 195" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:740px; display:block;">
+      <defs>
+        <marker id="aw" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="var(--text-dim)"/></marker>
+        <marker id="aw-cp" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#f5a623"/></marker>
+        <marker id="aw-rc" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#e05c7f"/></marker>
+      </defs>
+      <!-- Normal -->
+      <text x="65" y="18" font-family="IBM Plex Mono" font-size="8" fill="#00c9a7" text-anchor="middle" letter-spacing="1.5">NORMAL</text>
+      <ellipse cx="65" cy="105" rx="50" ry="68" fill="none" stroke="var(--border2)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <path d="M 28 78 Q 36 105 30 132 Q 48 143 62 128 Q 62 85 50 75 Z" fill="rgba(79,163,224,0.14)" stroke="#4fa3e0" stroke-width="1.5"/>
+      <text x="40" y="108" font-family="IBM Plex Mono" font-size="8" fill="#4fa3e0" text-anchor="middle">RV</text>
+      <path d="M 62 76 Q 62 100 62 130" stroke="var(--text-mid)" stroke-width="2" fill="none"/>
+      <ellipse cx="77" cy="104" rx="13" ry="27" fill="rgba(0,201,167,0.12)" stroke="#00c9a7" stroke-width="1.5"/>
+      <text x="77" y="108" font-family="IBM Plex Mono" font-size="7.5" fill="#00c9a7" text-anchor="middle">LV</text>
+      <text x="65" y="183" font-family="DM Sans" font-size="8.5" fill="var(--text-dim)" text-anchor="middle">Normal septal position</text>
+
+      <!-- CP Inspiration -->
+      <text x="255" y="18" font-family="IBM Plex Mono" font-size="8" fill="#f5a623" text-anchor="middle" letter-spacing="1.5">CP — INSP</text>
+      <ellipse cx="255" cy="105" rx="50" ry="68" fill="none" stroke="#f5a623" stroke-width="2"/>
+      <path d="M 212 75 Q 220 105 213 134 Q 234 146 250 130 Q 250 87 234 73 Z" fill="rgba(79,163,224,0.22)" stroke="#4fa3e0" stroke-width="1.5"/>
+      <text x="226" y="108" font-family="IBM Plex Mono" font-size="8" fill="#4fa3e0">RV↑</text>
+      <path d="M 250 75 Q 260 100 258 130" stroke="#f5a623" stroke-width="2.5" fill="none"/>
+      <ellipse cx="272" cy="104" rx="9" ry="23" fill="rgba(0,201,167,0.08)" stroke="#00c9a7" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="272" y="108" font-family="IBM Plex Mono" font-size="7" fill="#00c9a7" text-anchor="middle">LV↓</text>
+      <text x="255" y="183" font-family="DM Sans" font-size="8.5" fill="#f5a623" text-anchor="middle">Septal bounce / D-shape LV</text>
+      <line x1="250" y1="102" x2="262" y2="102" stroke="#f5a623" stroke-width="1.5" marker-end="url(#aw-cp)"/>
+
+      <!-- CP Expiration -->
+      <text x="430" y="18" font-family="IBM Plex Mono" font-size="8" fill="#f5a623" text-anchor="middle" letter-spacing="1.5">CP — EXP</text>
+      <ellipse cx="430" cy="105" rx="50" ry="68" fill="none" stroke="#f5a623" stroke-width="2"/>
+      <path d="M 392 80 Q 398 105 392 133 Q 413 144 428 130 Q 428 88 415 77 Z" fill="rgba(79,163,224,0.10)" stroke="#4fa3e0" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="404" y="108" font-family="IBM Plex Mono" font-size="8" fill="#4fa3e0">RV↓</text>
+      <path d="M 428 75 Q 420 100 422 130" stroke="#f5a623" stroke-width="2.5" fill="none"/>
+      <ellipse cx="443" cy="104" rx="16" ry="30" fill="rgba(0,201,167,0.18)" stroke="#00c9a7" stroke-width="1.5"/>
+      <text x="443" y="108" font-family="IBM Plex Mono" font-size="7.5" fill="#00c9a7" text-anchor="middle">LV↑</text>
+      <text x="430" y="183" font-family="DM Sans" font-size="8.5" fill="#f5a623" text-anchor="middle">Septal shifts right; ↑ LV fill</text>
+      <line x1="430" y1="102" x2="418" y2="102" stroke="#f5a623" stroke-width="1.5" marker-end="url(#aw-cp)"/>
+
+      <!-- RCMP -->
+      <text x="625" y="18" font-family="IBM Plex Mono" font-size="8" fill="#e05c7f" text-anchor="middle" letter-spacing="1.5">RCMP</text>
+      <ellipse cx="625" cy="105" rx="50" ry="68" fill="none" stroke="var(--border2)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <path d="M 586 78 Q 594 105 587 134 Q 609 145 624 130 Q 624 88 610 76 Z" fill="rgba(79,163,224,0.12)" stroke="#4fa3e0" stroke-width="2.5"/>
+      <text x="600" y="108" font-family="IBM Plex Mono" font-size="8" fill="#4fa3e0">RV</text>
+      <path d="M 624 76 Q 624 100 624 130" stroke="var(--text-mid)" stroke-width="2" fill="none"/>
+      <ellipse cx="640" cy="104" rx="12" ry="26" fill="rgba(224,92,127,0.15)" stroke="#e05c7f" stroke-width="2.5"/>
+      <text x="640" y="108" font-family="IBM Plex Mono" font-size="7.5" fill="#e05c7f" text-anchor="middle">LV</text>
+      <text x="625" y="183" font-family="DM Sans" font-size="8.5" fill="var(--text-dim)" text-anchor="middle">No septal shift; bilateral ↑ pressure</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §1 PARAMETER-BY-PARAMETER
+═══════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="section-hdr">
+    <span class="sec-num">01 /</span>
+    <h2>Parameter-by-Parameter Analysis</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn t-n" id="tb-n"  onclick="switchTab('normal')">Normal</button>
+    <button class="tab-btn"     id="tb-cp" onclick="switchTab('cp')">Constrictive Pericarditis</button>
+    <button class="tab-btn"     id="tb-rc" onclick="switchTab('rcmp')">Restrictive CMP</button>
+  </div>
+
+  <!-- NORMAL TAB -->
+  <div class="tab-panel active" id="tab-normal">
+    <div class="pgrid">
+
+      <!-- MV Normal -->
+      <div class="pcard n">
+        <div class="plabel">MV Doppler</div>
+        <div class="ptitle">Minimal Respirophasic Variation (&lt;10%)</div>
+        <div class="waveform-wrap" id="wf-mv-n">
+          <div class="wv-label"><span>Mitral Inflow — E and A waves</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-mv-n"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-mv-n" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Inspiration ↓ ITP → ↓ PV pressure → ↓ LA pressure → slight ↓ PV–LA gradient → modest ↓ MV E (~5–8%). ITP change is fully transmitted to all intrathoracic structures including the LA.
+          <div class="finding n">Normal: MV E variation &lt;10% · E/A 0.8–2.0<br>Insp E ≈ Exp E (no pathological change)<br>DT 160–240 ms</div>
+        </div>
+      </div>
+
+      <!-- TV Normal -->
+      <div class="pcard n">
+        <div class="plabel">TV Doppler</div>
+        <div class="ptitle">Physiological Inspiratory Augmentation (~10–15%)</div>
+        <div class="waveform-wrap" id="wf-tv-n">
+          <div class="wv-label"><span>Tricuspid Inflow — E and A waves</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-tv-n"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-tv-n" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Inspiration ↓ ITP → ↑ pressure gradient from SVC/IVC to RA → ↑ RV venous return → ↑ TV E. This is normal physiological variation (~10–15%).
+          <div class="finding n">Normal: TV E increases ~10–15% with inspiration<br>Mild, non-pathological<br>No reciprocal relationship with MV</div>
+        </div>
+      </div>
+
+      <!-- HV Normal -->
+      <div class="pcard n">
+        <div class="plabel">Hepatic Vein Doppler</div>
+        <div class="ptitle">Inspiratory Augmentation; No Diastolic Reversal</div>
+        <div class="waveform-wrap" id="wf-hv-n">
+          <div class="wv-label"><span>HV Flow — S, D, AR waves</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-hv-n"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-hv-n" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Inspiration → ↑ venous return → ↑ S and D waves. Small atrial reversal (AR) wave with atrial contraction is normal. No expiratory diastolic reversal.
+          <div class="finding n">S ≥ D · Small AR wave (&lt;25% of forward flow)<br>No expiratory diastolic reversal<br>S and D augment with inspiration</div>
+        </div>
+      </div>
+
+      <!-- PV Normal -->
+      <div class="pcard n">
+        <div class="plabel">Pulmonary Vein Doppler</div>
+        <div class="ptitle">S ≥ D; Small AR Wave</div>
+        <div class="waveform-wrap" id="wf-pv-n">
+          <div class="wv-label"><span>PV Flow — S, D, AR waves</span></div>
+          <canvas id="cv-pv-n" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Normal pattern:</strong> S wave ≥ D wave reflecting normal LA reservoir and conduit function. Systolic filling fraction &gt;50%. AR wave &lt;35 cm/s and duration &lt;30 ms shorter than MV-A duration.
+          <div class="finding n">S ≥ D · AR &lt;35 cm/s<br>AR duration &lt; MV-A duration<br>No significant respirophasic variation</div>
+        </div>
+      </div>
+
+      <!-- Pressures Normal -->
+      <div class="pcard n">
+        <div class="plabel">LA Pressure / LVEDP / RVEDP</div>
+        <div class="ptitle">Normal; Track with ITP</div>
+        <div class="pbody">
+          <strong>LA pressure:</strong> Normal (6–12 mmHg). Decreases slightly with inspiration as ITP is transmitted to all intrathoracic structures.
+          <br><br>
+          <strong>LVEDP:</strong> Normal (6–12 mmHg). Modest reduction with inspiration.
+          <br><br>
+          <strong>RVEDP:</strong> Normal (3–8 mmHg). Slight increase with inspiration.
+          <br><em>No equalization of diastolic pressures across chambers.</em>
+          <div class="finding n">LVEDP ≠ RVEDP (no equalization)<br>Normal LA-LV gradient throughout cycle<br>Pressures track normally with ITP changes</div>
+        </div>
+      </div>
+
+      <!-- IV Dependence Normal -->
+      <div class="pcard n">
+        <div class="plabel">Interventricular Dependence + MV TDI</div>
+        <div class="ptitle">Minimal Dependence; Normal e'</div>
+        <div class="pbody">
+          <strong>IV Dependence:</strong> Normal pericardium is compliant; total cardiac volume can vary freely. Septal shift is physiologically minimal.
+          <br><br>
+          <strong>Medial e':</strong> &gt;8 cm/s (typically 10–14 cm/s). Reflects normal LV longitudinal relaxation.
+          <br><br>
+          <strong>E/e':</strong> &lt;8 (normal filling pressures).
+          <div class="finding n">No paradoxical septal motion<br>Medial e' &gt;8 cm/s · E/e' &lt;8<br>Lateral e' &gt; Medial e' (normal relationship)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CP TAB -->
+  <div class="tab-panel" id="tab-cp">
+    <div class="key-box cp" style="margin-top:4px;">
+      <h4>⬡ Master Mechanism — Constrictive Pericarditis (Dual Mechanism)</h4>
+      <p>Two simultaneous mechanisms both reduce MV E during inspiration:<br>
+      <strong>① Pressure dissociation:</strong> Rigid pericardium prevents inspiratory ↓ ITP from reaching the LA. PVs (intrathoracic) DO experience the pressure drop → ↓ PV–LA gradient → ↓ LV filling.<br>
+      <strong>② Enhanced IV dependence:</strong> Fixed pericardial volume = RV expansion during inspiration forces a leftward septal shift, mechanically compressing LV → further ↓ LV filling.<br>
+      Result: MV E ↓ &gt;25% with inspiration (TV E ↑ &gt;40% — the opposite, reciprocal change).</p>
+    </div>
+    <div class="pgrid">
+
+      <!-- MV CP -->
+      <div class="pcard cp">
+        <div class="plabel">MV Doppler</div>
+        <div class="ptitle">E Velocity ↓ &gt;25% with Inspiration ★</div>
+        <div class="waveform-wrap" id="wf-mv-cp">
+          <div class="wv-label"><span>Mitral Inflow — CP</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-mv-cp"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-mv-cp" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Dual mechanism (additive):</strong>
+          <br><span class="insp-b">Insp</span> ↓ ITP → ↓ PV pressure (NOT transmitted to LA) → ↓ PV–LA gradient → ↓ MV E
+          <br><span class="insp-b">Insp</span> ↑ RV volume (fixed pericardial space) → septal shift left → ↓ LV compliance → ↓ MV E further
+          <div class="finding cp">★ KEY: MV E ↓ &gt;25% with inspiration<br>Variation ≥14.6%: Sn 84%, Sp 73% (Mayo Criteria)<br>Lowest E = first beat after inspiration begins<br>DT shortens (&lt;160 ms)</div>
+        </div>
+      </div>
+
+      <!-- TV CP -->
+      <div class="pcard cp">
+        <div class="plabel">TV Doppler</div>
+        <div class="ptitle">E Velocity ↑ &gt;40% with Inspiration ★★</div>
+        <div class="waveform-wrap" id="wf-tv-cp">
+          <div class="wv-label"><span>Tricuspid Inflow — CP (reciprocal to MV)</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-tv-cp"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-tv-cp" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Inspiration → ↑ venous return + septal shift <em>away</em> from RV → ↑ RV compliance and preload → ↑ TV E &gt;40%.
+          <br><br><span class="exp-b">Expiration</span> → septal shifts toward RV → ↓ RV compliance → TV E drops.
+          <div class="finding cp">★★ KEY: TV E ↑ &gt;40% with first beat of inspiration<br>(Higher threshold than MV because some TV augmentation is normal)<br>Reciprocal, out-of-phase relationship with MV confirms IV dependence<br>Source: Geske et al., JACC 2016</div>
+        </div>
+      </div>
+
+      <!-- HV CP -->
+      <div class="pcard cp">
+        <div class="plabel">Hepatic Vein Doppler</div>
+        <div class="ptitle">Expiratory Diastolic Reversal ★★★ (Pathognomonic)</div>
+        <div class="waveform-wrap" id="wf-hv-cp">
+          <div class="wv-label"><span>HV Flow — CP — EXPIRATORY reversal</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-hv-cp"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-hv-cp" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong>
+          <span class="exp-b">Expiration</span> → LV fills more → septal shifts rightward → RV compressed → ↑ RA/RV pressure → blood refluxes from IVC into hepatic veins during diastole.
+          <div class="finding cp">★★★ PATHOGNOMONIC: EXPIRATORY diastolic reversal<br>HV reversal/forward velocity ≥0.8 (Sp 88%, PPV 96%)<br>Contrast: RCMP has INSPIRATORY diastolic reversal<br>PV diastolic variation &gt;18% also supports CP</div>
+        </div>
+      </div>
+
+      <!-- PV CP -->
+      <div class="pcard cp">
+        <div class="plabel">Pulmonary Vein Doppler</div>
+        <div class="ptitle">Blunted S Wave; Respiratory Diastolic Variation &gt;18%</div>
+        <div class="waveform-wrap" id="wf-pv-cp">
+          <div class="wv-label"><span>PV Flow — CP</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-pv-cp"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-pv-cp" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Elevated LA pressure + pericardial constraint impairs LA reservoir function → blunted systolic (S) wave, especially with expiration (when LA pressure rises further as LV fills). PV diastolic (D) flow shows &gt;18% respirophasic variation.
+          <div class="finding cp">PV S wave blunted (esp. with expiration)<br>PV D wave shows &gt;18% respiratory variation<br>Prominent AR wave reflects elevated LA end-diastolic P</div>
+        </div>
+      </div>
+
+      <!-- Pressures CP -->
+      <div class="pcard cp">
+        <div class="plabel">LA Pressure / LVEDP / RVEDP</div>
+        <div class="ptitle">Elevated; Diastolic Pressure Equalization</div>
+        <div class="pbody">
+          <strong>LA pressure:</strong> Elevated (15–25 mmHg). Does <em>NOT</em> decrease with inspiration (pericardial constraint blocks ITP transmission). This mismatch is the root cause of ↓ MV inflow.
+          <br><br>
+          <strong>LVEDP:</strong> Elevated (15–25 mmHg). "Dip-and-plateau" (square root sign) on catheterization. LV rapid filling wave height &gt;7 mmHg favors CP.
+          <br><br>
+          <strong>RVEDP:</strong> Elevated, <strong>equalizes</strong> with LVEDP (&lt;5 mmHg difference). Ratio RVEDP/RVESP &gt;1:3 (i.e., diastolic:systolic ratio &gt;0.33).
+          <div class="finding cp">LVEDP ≈ RVEDP (≤5 mmHg difference)<br>Square root sign (dip-and-plateau)<br>PA systolic pressure typically &lt;55 mmHg<br>LA pressure FIXED; does NOT track ITP</div>
+        </div>
+      </div>
+
+      <!-- IV Dependence CP -->
+      <div class="pcard cp">
+        <div class="plabel">IV Dependence + MV TDI (Annulus Paradoxus)</div>
+        <div class="ptitle">Enhanced Dependence; e' Preserved (Annulus Paradoxus)</div>
+        <div class="pbody">
+          <strong>IV Dependence:</strong> Markedly enhanced. Rigid pericardium creates a closed-volume system. Inspiratory D-shaped LV. Septal bounce on M-mode. Septal excursion cutoff of 11.8% differentiates CP from RCMP on CMR.
+          <br><br>
+          <strong>Annulus paradoxus:</strong> Medial e' is paradoxically <em>preserved or elevated</em> (&gt;8 cm/s, often &gt;9–18 cm/s) despite elevated filling pressures. Normal myocardium + enhanced longitudinal motion within pericardial constraint.
+          <br><br>
+          <strong>Annulus reversus:</strong> Medial e' ≥ Lateral e' (ratio ≥0.91 has Sp 85%, PPV 95% for CP).
+          <div class="finding cp">Septal bounce (M-mode) · D-shaped LV (insp.)<br>Medial e' often &gt;9 cm/s · E/e' low-normal (&lt;15)<br>Medial e' ≥ Lateral e' (annulus reversus)<br>See Fig 11, Wang 2025 JACC: medial e' 18 cm/s &gt; lateral e' 14 cm/s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RCMP TAB -->
+  <div class="tab-panel" id="tab-rcmp">
+    <div class="key-box rc" style="margin-top:4px;">
+      <h4>⬡ Master Mechanism — Restrictive Cardiomyopathy</h4>
+      <p>In RCMP, the myocardium is stiff, fibrotic, or infiltrated. The pericardium is <strong>normal</strong>. ITP changes ARE transmitted to cardiac chambers (no pericardial barrier), but the stiff ventricles cannot meaningfully change their volume in response. There is <strong>no ventricular interdependence</strong> — both chambers respond in parallel to respiratory changes. Result: <strong>minimal respirophasic variation</strong> in all Doppler flows, but a restrictive filling pattern (high E, short DT, very low e', very high E/e').</p>
+    </div>
+    <div class="pgrid">
+
+      <!-- MV RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">MV Doppler</div>
+        <div class="ptitle">Minimal Variation (&lt;10%); Restrictive Pattern</div>
+        <div class="waveform-wrap" id="wf-mv-rc">
+          <div class="wv-label"><span>Mitral Inflow — RCMP (restrictive)</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-mv-rc"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-mv-rc" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> ITP changes transmitted to LA/LV. But the stiff, non-compliant ventricle operates on a steep pressure-volume curve. A large fixed LA-LV gradient drives rapid early filling regardless of respiratory phase. No meaningful change in filling with ITP variation.
+          <div class="finding rc">MV E &lt;10% variation (no respirophasic change)<br>HIGH E velocity (&gt;1.0 m/s usually)<br>Tiny A wave (E/A &gt;2) · DT &lt;150 ms<br>Restrictive (Grade III) filling pattern</div>
+        </div>
+      </div>
+
+      <!-- TV RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">TV Doppler</div>
+        <div class="ptitle">Minimal Variation; No Reciprocal MV–TV Pattern</div>
+        <div class="waveform-wrap" id="wf-tv-rc">
+          <div class="wv-label"><span>Tricuspid Inflow — RCMP</span></div>
+          <canvas id="cv-tv-rc" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Pericardium is compliant — no ventricular interdependence. ITP changes are transmitted symmetrically to both chambers. Stiff RV means RV filling doesn't change appreciably with inspiration.
+          <div class="finding rc">TV E: &lt;10% change with inspiration<br>No reciprocal variation with MV (contrast to CP)<br>Absence of MV-TV reciprocity supports RCMP</div>
+        </div>
+      </div>
+
+      <!-- HV RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">Hepatic Vein Doppler</div>
+        <div class="ptitle">Inspiratory Diastolic Reversal ★★★ (vs. Expiratory in CP)</div>
+        <div class="waveform-wrap" id="wf-hv-rc">
+          <div class="wv-label"><span>HV Flow — RCMP — INSPIRATORY reversal</span></div>
+          <div class="resp-bar"><div class="resp-cursor" id="rc-hv-rc"></div></div>
+          <div class="resp-labels"><span>◄ INSP</span><span>EXP ►</span></div>
+          <canvas id="cv-hv-rc" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Inspiration → ↑ venous return attempts to enter a stiff, high-pressure RV. Elevated RVEDP blocks diastolic forward flow → blood refluxes back into IVC and hepatic veins during <span class="insp-b">inspiration</span>.
+          <div class="finding rc">★★★ KEY: INSPIRATORY diastolic reversal<br>Opposite to CP (expiratory) — most important HV distinction<br>Blunted overall forward flow due to elevated RVEDP</div>
+        </div>
+      </div>
+
+      <!-- PV RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">Pulmonary Vein Doppler</div>
+        <div class="ptitle">S &lt; D; Prominent AR; No Respirophasic Change</div>
+        <div class="waveform-wrap" id="wf-pv-rc">
+          <div class="wv-label"><span>PV Flow — RCMP</span></div>
+          <canvas id="cv-pv-rc" width="280" height="80" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          <strong>Mechanism:</strong> Very elevated LA pressure → impairs LA reservoir function during systole → blunted/absent S wave. Very elevated LVEDP → LA contracts forcefully at end-diastole → large AR wave (&gt;35 cm/s, duration longer than MV-A wave).
+          <div class="finding rc">S &lt; D (blunted or absent S wave)<br>AR wave &gt;35 cm/s · AR duration &gt; MV-A duration ★<br>No significant respiratory variation in any wave</div>
+        </div>
+      </div>
+
+      <!-- Pressures RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">LA Pressure / LVEDP / RVEDP</div>
+        <div class="ptitle">Severely Elevated; LVEDP &gt; RVEDP</div>
+        <div class="pbody">
+          <strong>LA pressure:</strong> Severely elevated (&gt;20–30 mmHg). Tracks slightly with ITP but remains markedly elevated throughout cycle.
+          <br><br>
+          <strong>LVEDP:</strong> Severely elevated (&gt;20 mmHg). <em>No</em> square root sign pattern — filling is impaired throughout diastole, not just at pericardial constraint point. BNP often &gt;600 pg/mL.
+          <br><br>
+          <strong>RVEDP:</strong> Elevated, but typically <strong>lower than LVEDP</strong> by &gt;5 mmHg. This LVEDP-RVEDP difference &gt;5 mmHg argues against CP.
+          <div class="finding rc">LVEDP &gt; RVEDP by &gt;5 mmHg (no equalization)<br>No square root sign on LV pressure tracing<br>Pulmonary hypertension often present (&gt;55 mmHg PASP)<br>BNP &gt;600 pg/mL (higher than CP)</div>
+        </div>
+      </div>
+
+      <!-- IV Dependence RCMP -->
+      <div class="pcard rc">
+        <div class="plabel">IV Dependence + MV TDI</div>
+        <div class="ptitle">No Dependence; e' Severely Reduced</div>
+        <div class="pbody">
+          <strong>IV Dependence:</strong> Absent. Normal compliant pericardium allows both chambers to expand independently with respiration. No septal bounce or paradoxical motion. CMR septal excursion &lt;11.8% (vs. &gt;11.8% in CP).
+          <br><br>
+          <strong>Medial e':</strong> Severely reduced (&lt;7 cm/s, often &lt;5 cm/s). Myocardial infiltration/fibrosis directly impairs longitudinal relaxation.
+          <br><br>
+          <strong>E/e':</strong> Very high (&gt;15, often &gt;20). Reliably indicates elevated filling pressures. This is the key differentiator from CP.
+          <div class="finding rc">No septal bounce · No inspiratory septal shift<br>Medial e' &lt;7 cm/s (often &lt;5) · E/e' &gt;15<br>Lateral e' &gt; Medial e' (normal hierarchy preserved)<br>No annulus reversus (contrast to CP)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §2 DIAGNOSTIC ALGORITHM (2025 ACC)
+═══════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-hdr">
+    <span class="sec-num">02 /</span>
+    <h2>2025 ACC Diagnostic Algorithm for CP</h2>
+  </div>
+
+  <div class="callout" style="margin-bottom:20px;">
+    <span class="callout-head">Source</span>
+    Wang TKM, Klein AL et al. 2025 Concise Clinical Guidance: ACC Expert Consensus Statement on the Diagnosis and Management of Pericarditis. JACC 2025;86:2691–2719. <strong>Figure 12</strong>.
+  </div>
+
+  <div class="algo-wrap">
+    <div class="algo-title">Echocardiography Diagnostic Algorithm — Constrictive Pericarditis</div>
+    <svg viewBox="0 0 740 460" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:720px; display:block; overflow:visible;">
+      <defs>
+        <marker id="alg-arrow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+          <polygon points="0 0, 7 2.5, 0 5" fill="var(--text-dim)"/>
+        </marker>
+      </defs>
+      <!-- ROOT: E/A >0.8 + dilated IVC -->
+      <rect x="220" y="10" width="300" height="40" rx="4" fill="var(--surface3)" stroke="var(--border2)"/>
+      <text x="370" y="27" font-family="DM Sans" font-size="11" fill="var(--text)" text-anchor="middle" font-weight="600">Mitral inflow E/A &gt;0.8</text>
+      <text x="370" y="42" font-family="DM Sans" font-size="11" fill="var(--text)" text-anchor="middle">AND Dilated inferior vena cava</text>
+
+      <!-- Arrow down -->
+      <line x1="370" y1="50" x2="370" y2="80" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+
+      <!-- 1: Respirophasic Septal Motion -->
+      <circle cx="370" cy="92" r="10" fill="var(--accent-cp)" opacity="0.9"/>
+      <text x="370" y="96" font-family="IBM Plex Mono" font-size="9" fill="var(--bg)" text-anchor="middle" font-weight="700">1</text>
+      <rect x="220" y="107" width="300" height="30" rx="4" fill="var(--surface3)" stroke="var(--border2)"/>
+      <text x="370" y="127" font-family="DM Sans" font-size="11" fill="var(--text)" text-anchor="middle" font-weight="600">Respirophasic Ventricular Septal Motion?</text>
+
+      <!-- Yes branch (down) -->
+      <line x1="370" y1="137" x2="370" y2="165" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="347" y="157" font-family="DM Sans" font-size="10" fill="var(--accent-n)" font-weight="600">Yes</text>
+
+      <!-- No branch (right) -->
+      <line x1="520" y1="122" x2="590" y2="122" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="540" y="117" font-family="DM Sans" font-size="10" fill="var(--accent-rc)" font-weight="600">No</text>
+      <rect x="590" y="107" width="145" height="30" rx="4" fill="var(--surface3)" stroke="var(--border)" opacity="0.8"/>
+      <text x="662" y="120" font-family="DM Sans" font-size="9.5" fill="var(--text-dim)" text-anchor="middle">Further imaging or cath</text>
+      <text x="662" y="133" font-family="DM Sans" font-size="9.5" fill="var(--text-dim)" text-anchor="middle">if still suspected</text>
+
+      <!-- 2: Mitral Medial e' -->
+      <circle cx="370" cy="175" r="10" fill="var(--accent-cp)" opacity="0.9"/>
+      <text x="370" y="179" font-family="IBM Plex Mono" font-size="9" fill="var(--bg)" text-anchor="middle" font-weight="700">2</text>
+      <rect x="235" y="190" width="270" height="28" rx="4" fill="var(--surface3)" stroke="var(--border2)"/>
+      <text x="370" y="208" font-family="DM Sans" font-size="11" fill="var(--text)" text-anchor="middle" font-weight="600">Mitral Medial e' Velocity</text>
+
+      <!-- Three branches for e' -->
+      <!-- >8 cm/s → CP -->
+      <line x1="285" y1="218" x2="140" y2="248" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="190" y="240" font-family="DM Sans" font-size="10" fill="var(--accent-n)" font-weight="600">&gt;8 cm/s</text>
+      <rect x="50" y="248" width="170" height="32" rx="4" fill="var(--glow-cp)" stroke="var(--accent-cp)"/>
+      <text x="135" y="262" font-family="DM Sans" font-size="11" fill="var(--accent-cp)" text-anchor="middle" font-weight="700">Constrictive</text>
+      <text x="135" y="275" font-family="DM Sans" font-size="10" fill="var(--accent-cp)" text-anchor="middle">Pericarditis</text>
+
+      <!-- 6-8 cm/s → Mixed -->
+      <line x1="370" y1="218" x2="370" y2="248" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="382" y="238" font-family="DM Sans" font-size="10" fill="var(--accent5)" font-weight="600">6–8 cm/s</text>
+      <rect x="275" y="248" width="190" height="32" rx="4" fill="rgba(155,127,232,0.1)" stroke="var(--accent5)"/>
+      <text x="370" y="262" font-family="DM Sans" font-size="11" fill="var(--accent5)" text-anchor="middle" font-weight="700">Mixed Constriction</text>
+      <text x="370" y="275" font-family="DM Sans" font-size="10" fill="var(--accent5)" text-anchor="middle">and Restriction</text>
+
+      <!-- <6 cm/s → RCMP -->
+      <line x1="455" y1="218" x2="590" y2="248" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="530" y="240" font-family="DM Sans" font-size="10" fill="var(--accent-rc)" font-weight="600">&lt;6 cm/s</text>
+      <rect x="515" y="248" width="175" height="32" rx="4" fill="var(--glow-rc)" stroke="var(--accent-rc)"/>
+      <text x="602" y="262" font-family="DM Sans" font-size="11" fill="var(--accent-rc)" text-anchor="middle" font-weight="700">Restrictive</text>
+      <text x="602" y="275" font-family="DM Sans" font-size="10" fill="var(--accent-rc)" text-anchor="middle">Cardiomyopathy</text>
+
+      <!-- From CP box: Arrow down to 3 Annulus reversus -->
+      <line x1="135" y1="280" x2="135" y2="310" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <circle cx="135" cy="320" r="10" fill="var(--accent-cp)" opacity="0.9"/>
+      <text x="135" y="324" font-family="IBM Plex Mono" font-size="9" fill="var(--bg)" text-anchor="middle" font-weight="700">3</text>
+      <rect x="30" y="335" width="210" height="28" rx="4" fill="var(--surface3)" stroke="var(--border2)"/>
+      <text x="135" y="348" font-family="DM Sans" font-size="10" fill="var(--text)" text-anchor="middle" font-weight="600">Annulus Reversus?</text>
+      <text x="135" y="360" font-family="DM Sans" font-size="9" fill="var(--text-mid)" text-anchor="middle">(Medial e' &gt; Lateral e')</text>
+
+      <!-- Annulus reversus Yes → Most likely CP -->
+      <line x1="240" y1="349" x2="310" y2="349" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="260" y="343" font-family="DM Sans" font-size="10" fill="var(--accent-n)" font-weight="600">Yes</text>
+      <rect x="310" y="335" width="155" height="28" rx="4" fill="rgba(245,166,35,0.12)" stroke="var(--accent-cp)"/>
+      <text x="387" y="354" font-family="DM Sans" font-size="10" fill="var(--accent-cp)" text-anchor="middle" font-weight="600">Most Likely Constriction</text>
+
+      <!-- 4: HV expiratory reversal -->
+      <line x1="135" y1="363" x2="135" y2="390" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <circle cx="135" cy="400" r="10" fill="var(--accent-cp)" opacity="0.9"/>
+      <text x="135" y="404" font-family="IBM Plex Mono" font-size="9" fill="var(--bg)" text-anchor="middle" font-weight="700">4</text>
+      <rect x="20" y="415" width="230" height="34" rx="4" fill="var(--surface3)" stroke="var(--border2)"/>
+      <text x="135" y="429" font-family="DM Sans" font-size="10" fill="var(--text)" text-anchor="middle" font-weight="600">HV Diastolic Expiratory Reversal</text>
+      <text x="135" y="442" font-family="DM Sans" font-size="9" fill="var(--text-mid)" text-anchor="middle">Reversal/Forward velocity ≥0.8?</text>
+
+      <!-- HV Yes → Definite -->
+      <line x1="250" y1="432" x2="315" y2="432" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#alg-arrow)"/>
+      <text x="270" y="426" font-family="DM Sans" font-size="10" fill="var(--accent-n)" font-weight="600">Yes</text>
+      <rect x="315" y="416" width="165" height="32" rx="4" fill="var(--glow-cp)" stroke="var(--accent-cp)" stroke-width="2"/>
+      <text x="397" y="430" font-family="DM Sans" font-size="11" fill="var(--accent-cp)" text-anchor="middle" font-weight="700">✓ DEFINITE</text>
+      <text x="397" y="444" font-family="DM Sans" font-size="10" fill="var(--accent-cp)" text-anchor="middle">Constriction</text>
+
+    </svg>
+  </div>
+
+  <!-- Sensitivity/Specificity Table -->
+  <div class="phys-block mt-4">
+    <h3>Mayo Clinic Criteria — Sensitivity, Specificity, PPV, NPV</h3>
+    <p style="color:var(--text-mid); font-size:0.82rem; margin-bottom:12px;">From Welch et al., reprinted in Geske et al., JACC 2016;68:2329–47. Surgically confirmed CP (n = patients with pericardiectomy as gold standard).</p>
+    <div style="overflow-x:auto;">
+    <table class="sn-table">
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>Sensitivity</th>
+          <th>Specificity</th>
+          <th>PPV</th>
+          <th>NPV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>① Ventricular septal shift</td><td class="sn-val">93%</td><td class="sn-val">69%</td><td class="sn-val">92%</td><td class="sn-val">74%</td></tr>
+        <tr><td>② MV E variation &gt;14.6%</td><td class="sn-val">84%</td><td class="sn-val">73%</td><td class="sn-val">92%</td><td class="sn-val">55%</td></tr>
+        <tr><td>③ Medial e' &gt;9 cm/s</td><td class="sn-val">83%</td><td class="sn-val">81%</td><td class="sn-val">94%</td><td class="sn-val">57%</td></tr>
+        <tr><td>④ Medial/lateral e' ratio ≥0.91</td><td class="sn-val">75%</td><td class="sn-val">85%</td><td class="sn-val">95%</td><td class="sn-val">50%</td></tr>
+        <tr><td>⑤ HV reversal/forward (exp.) ≥0.79</td><td class="sn-val">76%</td><td class="sn-val">88%</td><td class="sn-val">96%</td><td class="sn-val">49%</td></tr>
+        <tr class="combo-row"><td>① AND ②</td><td>80%</td><td>92%</td><td>97%</td><td>56%</td></tr>
+        <tr class="combo-row"><td>① with ③ or ⑤</td><td>87%</td><td>91%</td><td>97%</td><td>65%</td></tr>
+        <tr class="combo-row"><td>① with ③ AND ⑤</td><td>64%</td><td>97%</td><td>99%</td><td>42%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="color:var(--text-dim); font-size:0.73rem; margin-top:8px; font-family:var(--mono);">⚡ 2025 ACC algorithm (Fig 12) cutoffs: medial e' &gt;8 cm/s → CP; 6–8 → mixed; &lt;6 → RCMP.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §3 HEMODYNAMIC CATHETERIZATION
+═══════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-hdr">
+    <span class="sec-num">03 /</span>
+    <h2>Hemodynamic Catheterization Findings</h2>
+  </div>
+
+  <div class="callout">
+    <span class="callout-head">Key Principle</span>
+    Catheterization is the gold standard for diagnosing CP when noninvasive methods are equivocal (Class: Recommended, 2025 ACC). The most diagnostically helpful finding is <strong>respirophasic variation in ventricular pressures</strong> — specifically, dissociation of intrathoracic and intracardiac pressures, and enhanced ventricular interdependence (systolic area index).
+  </div>
+
+  <div class="hemo-grid">
+    <div class="hemo-card">
+      <h4>Constrictive Pericarditis</h4>
+      <div class="hemo-row"><span class="hemo-label">Diastolic pressure pattern</span><span class="hemo-val cp">Square root / dip-plateau</span></div>
+      <div class="hemo-row"><span class="hemo-label">LVEDP</span><span class="hemo-val cp">Elevated 15–25 mmHg</span></div>
+      <div class="hemo-row"><span class="hemo-label">RVEDP</span><span class="hemo-val cp">≈ LVEDP (diff ≤5 mmHg)</span></div>
+      <div class="hemo-row"><span class="hemo-label">RVEDP/RVESP ratio</span><span class="hemo-val cp">&gt;1:3 (≥0.33)</span></div>
+      <div class="hemo-row"><span class="hemo-label">PA systolic pressure</span><span class="hemo-val cp">Usually &lt;55 mmHg</span></div>
+      <div class="hemo-row"><span class="hemo-label">LV rapid filling wave</span><span class="hemo-val cp">&gt;7 mmHg favors CP</span></div>
+      <div class="hemo-row"><span class="hemo-label">Kussmaul's sign</span><span class="hemo-val cp">Present (RA P ↑ with insp.)</span></div>
+      <div class="hemo-row"><span class="hemo-label">LV-RV pressure concordance</span><span class="hemo-val cp">DISCORDANT (IV dependence)</span></div>
+      <div class="hemo-row"><span class="hemo-label">Systolic area index (SAI)</span><span class="hemo-val cp">&gt;1.1 (97% Sn, 100% Sp)</span></div>
+    </div>
+    <div class="hemo-card">
+      <h4>Restrictive Cardiomyopathy</h4>
+      <div class="hemo-row"><span class="hemo-label">Diastolic pressure pattern</span><span class="hemo-val rc">Square root sign (may occur)</span></div>
+      <div class="hemo-row"><span class="hemo-label">LVEDP</span><span class="hemo-val rc">Elevated &gt;20–30 mmHg</span></div>
+      <div class="hemo-row"><span class="hemo-label">RVEDP</span><span class="hemo-val rc">Elevated but &lt;LVEDP (diff &gt;5)</span></div>
+      <div class="hemo-row"><span class="hemo-label">RVEDP/RVESP ratio</span><span class="hemo-val rc">Variable, often &lt;0.33</span></div>
+      <div class="hemo-row"><span class="hemo-label">PA systolic pressure</span><span class="hemo-val rc">Often &gt;55 mmHg (PH common)</span></div>
+      <div class="hemo-row"><span class="hemo-label">LV rapid filling wave</span><span class="hemo-val rc">&lt;7 mmHg (less pronounced)</span></div>
+      <div class="hemo-row"><span class="hemo-label">Kussmaul's sign</span><span class="hemo-val rc">May be present</span></div>
+      <div class="hemo-row"><span class="hemo-label">LV-RV pressure concordance</span><span class="hemo-val rc">CONCORDANT (parallel)</span></div>
+      <div class="hemo-row"><span class="hemo-label">Systolic area index (SAI)</span><span class="hemo-val rc">≤1.1 (no IV dependence)</span></div>
+    </div>
+    <div class="hemo-card">
+      <h4>Systolic Area Index — Key Concept</h4>
+      <p style="color:var(--text-mid); font-size:0.8rem; line-height:1.7; margin-bottom:12px;">
+        The SAI measures enhanced ventricular interdependence by quantifying the ratio of areas under the systolic pressure curve of RV vs LV during inspiration compared to expiration.
+      </p>
+      <div style="background:var(--surface2); border-radius:4px; padding:12px; font-family:var(--mono); font-size:0.73rem; color:var(--text); line-height:1.8;">
+        SAI = (RV area<sub>insp</sub> / LV area<sub>insp</sub>) ÷ (RV area<sub>exp</sub> / LV area<sub>exp</sub>)
+        <br>
+        <span style="color:var(--accent-cp);">CP: SAI &gt;1.1 → Sn 97%, Sp 100%</span>
+        <br>
+        <span style="color:var(--text-dim);">In CP: During insp, RV systolic area ↑, LV systolic area ↓ → ratio &gt;1</span>
+        <br>
+        <span style="color:var(--accent-rc);">RCMP: SAI ≤1.1 (parallel concordant changes)</span>
+      </div>
+      <div style="margin-top:10px; font-size:0.78rem; color:var(--text-mid);">
+        Source: Talreja et al.; reprinted in Geske et al. JACC 2016. SAI supersedes older criteria like systolic peak pressure differences.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pressure tracing SVG -->
+  <div class="phys-block mt-4">
+    <h3>Schematic Pressure Tracings: CP vs RCMP</h3>
+    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:700px; display:block;">
+      <!-- CP panel -->
+      <text x="5" y="15" font-family="IBM Plex Mono" font-size="8" fill="var(--accent-cp)" letter-spacing="1.5">CONSTRICTIVE PERICARDITIS — LV vs RA</text>
+      <line x1="5" y1="180" x2="340" y2="180" stroke="var(--border)" stroke-width="1"/>
+      <line x1="5" y1="20" x2="5" y2="180" stroke="var(--border)" stroke-width="1"/>
+      <!-- RA pressure with prominent x and y descents -->
+      <text x="8" y="30" font-family="IBM Plex Mono" font-size="7" fill="var(--accent4)">RA</text>
+      <path d="M 20 70 Q 30 55 40 65 L 50 40 L 60 70 Q 70 55 80 65 L 90 40 L 100 70 Q 110 55 120 65 L 130 40 L 140 70 Q 150 55 160 65 L 170 40 L 180 70 Q 190 55 200 65 L 210 40 L 220 70 Q 230 55 240 65 L 250 40 L 260 70 Q 270 55 280 65 L 290 40 L 300 70 Q 310 55 320 65 L 330 40 L 335 65" fill="none" stroke="#4fa3e0" stroke-width="1.8"/>
+      <!-- LV pressure - square root sign -->
+      <text x="8" y="45" font-family="IBM Plex Mono" font-size="7" fill="var(--accent-cp)">LV</text>
+      <path d="M 20 160 L 22 130 L 26 95 L 32 140 L 38 140 Q 50 140 60 138 L 90 140 L 92 160 L 94 125 L 98 90 L 104 140 L 110 140 Q 120 140 130 138 L 160 140 L 162 160 L 164 125 L 168 90 L 174 140 L 180 140 Q 190 140 200 138 L 230 140 L 232 160 L 234 125 L 238 90 L 244 140 L 250 140 Q 260 140 270 138 L 300 140 L 302 160" fill="none" stroke="#f5a623" stroke-width="1.8"/>
+      <!-- Square root annotation -->
+      <text x="28" y="88" font-family="IBM Plex Mono" font-size="7" fill="var(--text-dim)">*√</text>
+      <text x="148" y="88" font-family="IBM Plex Mono" font-size="7" fill="var(--text-dim)">*√</text>
+      <!-- INSP/EXP markers -->
+      <line x1="90" y1="17" x2="90" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="180" y1="17" x2="180" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="270" y1="17" x2="270" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="45" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--insp-c)" text-anchor="middle">INSP</text>
+      <text x="135" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--exp-c)" text-anchor="middle">EXP</text>
+      <text x="225" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--insp-c)" text-anchor="middle">INSP</text>
+      <text x="300" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--exp-c)" text-anchor="middle">EXP</text>
+
+      <!-- RCMP panel -->
+      <text x="380" y="15" font-family="IBM Plex Mono" font-size="8" fill="var(--accent-rc)" letter-spacing="1.5">RESTRICTIVE CMP — LV vs RA</text>
+      <line x1="380" y1="180" x2="715" y2="180" stroke="var(--border)" stroke-width="1"/>
+      <line x1="380" y1="20" x2="380" y2="180" stroke="var(--border)" stroke-width="1"/>
+      <!-- RA RCMP - parallel / concordant high -->
+      <text x="383" y="30" font-family="IBM Plex Mono" font-size="7" fill="var(--accent4)">RA</text>
+      <path d="M 395 65 Q 405 50 415 60 L 425 38 L 435 65 Q 445 50 455 60 L 465 38 L 475 65 Q 485 50 495 60 L 505 38 L 515 65 Q 525 50 535 60 L 545 38 L 555 65 Q 565 50 575 60 L 585 38 L 595 65 Q 605 50 615 60 L 625 38 L 635 65" fill="none" stroke="#4fa3e0" stroke-width="1.8"/>
+      <!-- LV RCMP - concordant, high filling pressures, parallel changes -->
+      <text x="383" y="45" font-family="IBM Plex Mono" font-size="7" fill="var(--accent-rc)">LV</text>
+      <path d="M 395 160 L 397 132 L 401 100 L 407 145 L 413 143 Q 425 143 435 141 L 450 140 L 452 160 L 454 132 L 458 100 L 464 145 L 470 143 Q 480 143 490 141 L 505 140 L 507 160 L 509 132 L 513 100 L 519 145 L 525 143 Q 535 143 545 141 L 560 140 L 562 160 L 564 132 L 568 100 L 574 145 L 580 143 Q 590 143 600 141 L 615 140 L 617 160" fill="none" stroke="#e05c7f" stroke-width="1.8"/>
+      <!-- Parallel annotation -->
+      <text x="440" y="90" font-family="DM Sans" font-size="8" fill="var(--text-dim)">Parallel (concordant)</text>
+      <text x="440" y="102" font-family="DM Sans" font-size="8" fill="var(--text-dim)">LV↑↑ and RA↑↑ together</text>
+      <!-- INSP/EXP markers -->
+      <line x1="465" y1="17" x2="465" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="555" y1="17" x2="555" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="645" y1="17" x2="645" y2="183" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="422" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--insp-c)" text-anchor="middle">INSP</text>
+      <text x="510" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--exp-c)" text-anchor="middle">EXP</text>
+      <text x="600" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--insp-c)" text-anchor="middle">INSP</text>
+      <text x="680" y="193" font-family="IBM Plex Mono" font-size="6.5" fill="var(--exp-c)" text-anchor="middle">EXP</text>
+    </svg>
+    <p style="color:var(--text-dim); font-size:0.73rem; margin-top:8px; font-family:var(--mono);">Left: CP — prominent x and y descents on RA; LV shows square root sign (*√). LV and RV pressure changes are DISCORDANT with respiration.<br>Right: RCMP — elevated filling pressures; RA and LV changes are CONCORDANT (parallel) with respiration. Square root sign may be present in both but is less specific in RCMP.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+<!-- ═══════════════════════════════
+  §4 COMPARISON TABLE
+═══════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="section-hdr">
+    <span class="sec-num">04 /</span>
+    <h2>Side-by-Side Comparison</h2>
+  </div>
+  <div style="overflow-x:auto;">
+  <table class="ctable">
+    <thead>
+      <tr>
+        <th style="min-width:190px;">Parameter</th>
+        <th class="cn">Normal</th>
+        <th class="ccp">Constrictive Pericarditis</th>
+        <th class="crc">Restrictive CMP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>MV E (Respirophasic)</td><td class="vn">&lt;10% variation</td><td class="vcp vkey">↓ &gt;25% with inspiration</td><td class="vrc">&lt;10% (no variation)</td></tr>
+      <tr><td>TV E (Respirophasic)</td><td class="vn">~10–15% ↑ insp.</td><td class="vcp vkey">↑ &gt;40% with inspiration</td><td class="vrc">&lt;10% (no variation)</td></tr>
+      <tr><td>MV–TV Reciprocity</td><td class="vn">Minimal</td><td class="vcp vkey">Marked, out-of-phase</td><td class="vrc">Absent</td></tr>
+      <tr><td>PV Pattern</td><td class="vn">S ≥ D; AR &lt;35 cm/s</td><td class="vcp">Blunted S (esp. exp.); D &gt;18% variation</td><td class="vrc">S &lt; D; AR &gt;35 cm/s; AR dur &gt; MV-A dur</td></tr>
+      <tr><td>HV Diastolic Reversal</td><td class="vn">Absent</td><td class="vcp vkey">EXPIRATORY (pathognomonic)</td><td class="vrc vkey">INSPIRATORY</td></tr>
+      <tr><td>HV Reversal/Forward</td><td class="vn">—</td><td class="vcp">&gt;0.8 → Definite CP (Sp 88%)</td><td class="vrc">&gt;0.8 with inspiration</td></tr>
+      <tr><td>LA Pressure</td><td class="vn">Normal; tracks ITP</td><td class="vcp">↑↑; does NOT track ITP</td><td class="vrc">↑↑↑; tracks ITP but elevated</td></tr>
+      <tr><td>LVEDP</td><td class="vn">6–12 mmHg</td><td class="vcp">↑↑; square root sign</td><td class="vrc">↑↑↑; no square root</td></tr>
+      <tr><td>RVEDP vs LVEDP</td><td class="vn">RVEDP &lt; LVEDP</td><td class="vcp vkey">≈ LVEDP (≤5 mmHg diff)</td><td class="vrc">LVEDP &gt; RVEDP (&gt;5 mmHg diff)</td></tr>
+      <tr><td>RVEDP/RVESP ratio</td><td class="vn">&lt;0.2</td><td class="vcp">&gt;1:3 (≥0.33)</td><td class="vrc">Variable; often &lt;0.33</td></tr>
+      <tr><td>PA systolic pressure</td><td class="vn">Normal</td><td class="vcp">&lt;55 mmHg (usually)</td><td class="vrc">&gt;55 mmHg common</td></tr>
+      <tr><td>SAI (cath)</td><td class="vn">~1.0</td><td class="vcp vkey">&gt;1.1 (Sn 97%, Sp 100%)</td><td class="vrc">≤1.1</td></tr>
+      <tr><td>IV Dependence</td><td class="vn">Minimal</td><td class="vcp vkey">Markedly enhanced</td><td class="vrc">Normal/absent</td></tr>
+      <tr><td>Septal Motion</td><td class="vn">Normal</td><td class="vcp vkey">Septal bounce; D-shape insp.</td><td class="vrc">Normal; no bounce</td></tr>
+      <tr><td>Medial e' (TDI)</td><td class="vn">&gt;8 cm/s (typically 10–14)</td><td class="vcp vkey">Preserved/↑ &gt;8 (annulus paradoxus)</td><td class="vrc vkey">↓↓ &lt;7 cm/s (often &lt;5)</td></tr>
+      <tr><td>E/e' ratio</td><td class="vn">&lt;8</td><td class="vcp vkey">&lt;15 (normal-low despite ↑ LAP)</td><td class="vrc vkey">&gt;15 (often &gt;20)</td></tr>
+      <tr><td>Lateral vs Medial e'</td><td class="vn">Lateral &gt; Medial</td><td class="vcp vkey">Medial ≥ Lateral (annulus reversus)</td><td class="vrc">Lateral ≥ Medial (normal hierarchy)</td></tr>
+      <tr><td>MV DT</td><td class="vn">160–240 ms</td><td class="vcp">&lt;160 ms</td><td class="vrc">&lt;150 ms (very short)</td></tr>
+      <tr><td>BNP</td><td class="vn">Normal</td><td class="vcp">&gt;200 pg/mL (moderate)</td><td class="vrc">&gt;600 pg/mL (elevated)</td></tr>
+      <tr><td>Pericardium (CT/CMR)</td><td class="vn">Normal &lt;2 mm</td><td class="vcp vkey">Thickened &gt;4 mm and/or calcified</td><td class="vrc">Normal thickness</td></tr>
+      <tr><td>LV wall thickness</td><td class="vn">Normal</td><td class="vcp">Normal (pericardial disease)</td><td class="vrc">↑ (infiltrative) or normal</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §5 TDI / ANNULUS PARADOXUS
+═══════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-hdr">
+    <span class="sec-num">05 /</span>
+    <h2>Tissue Doppler Imaging — The Critical Differentiator</h2>
+  </div>
+
+  <div class="phys-block">
+    <h3>The E/e' Paradox as Diagnostic Pivot</h3>
+    <div class="callout">
+      <span class="callout-head">Annulus Paradoxus (Bhella et al., 2011 · Geske et al., 2016)</span>
+      In CP, the mitral annular e' is <strong>paradoxically preserved or elevated</strong> despite elevated filling pressures. Normal myocardium relaxes freely; pericardial constraint redirects filling into the longitudinal plane, enhancing annular motion. In RCMP, myocardial infiltration or fibrosis directly impairs longitudinal relaxation → e' severely reduced → E/e' markedly elevated. <strong>This single TDI measurement often resolves diagnostic uncertainty between CP and RCMP.</strong>
+    </div>
+
+    <div class="grid-2 mt-4">
+      <div class="pcard cp" style="border:1px solid var(--border);">
+        <div class="plabel">TDI in Constrictive Pericarditis</div>
+        <div class="ptitle">Annulus Paradoxus — Preserved or Elevated e'</div>
+        <div class="waveform-wrap">
+          <div class="wv-label">TDI — Medial Annulus e' wave</div>
+          <canvas id="cv-tdi-cp" width="280" height="75" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          Normal myocardium → fast longitudinal relaxation → high e' despite elevated filling pressures. Lateral annulus tethered by pericardium → lateral e' reduced → <strong>medial e' ≥ lateral e' (annulus reversus)</strong>.
+          <br><br>Clinically: Figure 11, Wang 2025 JACC shows real patient with medial e' <strong>18 cm/s</strong> &gt; lateral e' <strong>14 cm/s</strong> in confirmed CP.
+          <div class="finding cp">Medial e' typically &gt;8–9 cm/s (often 14–18 cm/s)<br>E/e' &lt;15 despite elevated LVEDP<br>Medial ≥ Lateral → annulus reversus (Sp 85%)</div>
+        </div>
+      </div>
+      <div class="pcard rc" style="border:1px solid var(--border);">
+        <div class="plabel">TDI in Restrictive CMP</div>
+        <div class="ptitle">Severely Reduced e'; Very High E/e'</div>
+        <div class="waveform-wrap">
+          <div class="wv-label">TDI — Medial Annulus e' wave</div>
+          <canvas id="cv-tdi-rc" width="280" height="75" style="width:100%; display:block;"></canvas>
+        </div>
+        <div class="pbody">
+          Myocardial infiltration/fibrosis → impaired sarcomeric relaxation → low e'. E wave is high (large LA-LV gradient) but e' is low (diseased myocardium) → E/e' is markedly elevated — the most reliable noninvasive estimate of elevated filling pressures in RCMP.
+          <div class="finding rc">Medial e' &lt;7 cm/s (often &lt;5 cm/s)<br>E/e' &gt;15 (often &gt;20) — reliable LAP estimate<br>Both medial and lateral reduced; lateral ≥ medial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary TDI table -->
+  <div class="phys-block mt-4">
+    <h3>TDI Summary Table</h3>
+    <div style="overflow-x:auto;">
+    <table class="ctable">
+      <thead>
+        <tr>
+          <th>TDI Parameter</th>
+          <th class="cn">Normal</th>
+          <th class="ccp">Constrictive Pericarditis</th>
+          <th class="crc">Restrictive CMP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Medial e' (cm/s)</td><td class="vn">&gt;8 (typically 10–14)</td><td class="vcp vkey">Often &gt;9; ↑ or preserved (8–18)</td><td class="vrc vkey">&lt;7 (often &lt;5)</td></tr>
+        <tr><td>Lateral e' (cm/s)</td><td class="vn">&gt;10 (typically 12–17)</td><td class="vcp">Reduced (tethered); medial ≥ lateral</td><td class="vrc">&lt;10; often &lt;7</td></tr>
+        <tr><td>E/e' (medial)</td><td class="vn">&lt;8</td><td class="vcp vkey">&lt;15 despite elevated LAP</td><td class="vrc vkey">&gt;15 (reliable LAP estimate)</td></tr>
+        <tr><td>Medial/lateral e' relationship</td><td class="vn">Lateral &gt; Medial (normal)</td><td class="vcp vkey">Medial ≥ Lateral (annulus reversus)</td><td class="vrc">Lateral ≥ Medial (preserved hierarchy)</td></tr>
+        <tr><td>s' (systolic velocity)</td><td class="vn">≥7 cm/s</td><td class="vcp">Normal to mildly reduced</td><td class="vrc">&lt;7 cm/s (systolic impairment)</td></tr>
+        <tr><td>2025 ACC algorithm role</td><td class="vn">—</td><td class="vcp">&gt;8 → CP; 6–8 → Mixed</td><td class="vrc">&lt;6 → RCMP</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §6 QUIZ
+═══════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="section-hdr">
+    <span class="sec-num">06 /</span>
+    <h2>Board Review Quiz</h2>
+  </div>
+  <p style="color:var(--text-mid); font-size:0.85rem; margin-bottom:20px; line-height:1.7;">
+    15 questions in the style of Klein/EchoSAP board review. Topics derived from Geske et al. 2016, Wang et al. 2025, and Mayo Clinic criteria. Select an answer to reveal the explanation.
+  </p>
+
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qProgressFill"></div></div>
+      <span class="quiz-prog-label" id="qProgLabel">0 / 15</span>
+      <span class="score-display" id="qScore"></span>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="quiz-complete" id="quizComplete">
+      <div class="final-score" id="finalScore" style="color:var(--accent-n);">—</div>
+      <div class="final-label" id="finalLabel">Questions Completed</div>
+      <button class="qbtn primary" onclick="resetQuiz()">Restart Quiz</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════
+  §7 REFERENCES
+═══════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="section-hdr">
+    <span class="sec-num">07 /</span>
+    <h2>References</h2>
+  </div>
+  <div class="phys-block">
+    <ul class="ref-list">
+      <li>Geske JB, Anavekar NS, Nishimura RA, Oh JK, Gersh BJ. <em>Differentiation of Constriction and Restriction: Complex Cardiovascular Hemodynamics.</em> J Am Coll Cardiol. 2016;68(21):2329–47. <a href="https://doi.org/10.1016/j.jacc.2016.08.050" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Primary source for SAI, hemodynamic criteria, Mayo Clinic criteria table, TV >40% threshold.</em></li>
+      <li>Wang TKM, Klein AL, Cremer PC, et al. <em>2025 Concise Clinical Guidance: An ACC Expert Consensus Statement on the Diagnosis and Management of Pericarditis.</em> J Am Coll Cardiol. 2025;86(25):2691–2719. <a href="https://doi.org/10.1016/j.jacc.2025.09.003" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Source for 2025 algorithm (Fig 12), TTE criteria (Table 10), management recommendations.</em></li>
+      <li>Garcia MJ. <em>Constrictive Pericarditis Versus Restrictive Cardiomyopathy?</em> J Am Coll Cardiol. 2016;67(17):2061–76. <a href="https://doi.org/10.1016/j.jacc.2016.01.076" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Comprehensive review of RCMP etiologies, morphological and hemodynamic comparison.</em></li>
+      <li>Hatle LK, Appleton CP, Popp RL. <em>Differentiation of constrictive pericarditis and restrictive cardiomyopathy by Doppler echocardiography.</em> Circulation. 1989;79(2):357–70. <a href="https://doi.org/10.1161/01.CIR.79.2.357" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Landmark paper establishing respirophasic Doppler criteria.</em></li>
+      <li>Bhella PS, Bhimaraj A, Buergler JM, et al. <em>Is elevated left ventricular filling pressure a reliable predictor of constrictive pericarditis?</em> JACC Cardiovasc Imaging. 2011;4(6):633–9. <a href="https://doi.org/10.1016/j.jcmg.2011.01.021" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Key annulus paradoxus paper.</em></li>
+      <li>Nagueh SF, Smiseth OA, Appleton CP, et al. <em>Recommendations for the evaluation of left ventricular diastolic function by echocardiography: 2016 update.</em> J Am Soc Echocardiogr. 2016;29(4):277–314. <a href="https://doi.org/10.1016/j.echo.2016.01.011" target="_blank">[doi]</a> <em style="color:var(--text-dim);">ASE diastolic function guidelines including E/e', Grade III restrictive filling.</em></li>
+      <li>Welch TD, Ling LH, Espinosa RE, et al. <em>Echocardiographic diagnosis of constrictive pericarditis: Mayo Clinic criteria.</em> Circ Cardiovasc Imaging. 2014;7(3):526–34. <a href="https://doi.org/10.1161/CIRCIMAGING.113.001613" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Mayo Clinic criteria with sensitivity/specificity data for each echo parameter.</em></li>
+      <li>Adler Y, Charron P, Imazio M, et al. <em>2015 ESC Guidelines for the diagnosis and management of pericardial diseases.</em> Eur Heart J. 2015;36(42):2921–64. <a href="https://doi.org/10.1093/eurheartj/ehv318" target="_blank">[doi]</a></li>
+      <li>Sengupta PP, Krishnamoorthy VK, Abhayaratna WP, et al. <em>Disparate patterns of left ventricular mechanics differentiate constrictive pericarditis from restrictive cardiomyopathy.</em> JACC Cardiovasc Imaging. 2008;1(1):29–38. <a href="https://doi.org/10.1016/j.jcmg.2007.09.008" target="_blank">[doi]</a></li>
+      <li>Reuss CS, Wilansky SM, Lester SJ, et al. <em>Using mitral 'annulus reversus' to diagnose constrictive pericarditis.</em> Eur J Echocardiogr. 2009;10(3):372–5. <a href="https://doi.org/10.1093/ejechocard/jen294" target="_blank">[doi]</a></li>
+      <li>Talreja DR, Nishimura RA, Oh JK, Holmes DR. <em>Constrictive pericarditis in the modern era: novel criteria for diagnosis in the cardiac catheterization laboratory.</em> J Am Coll Cardiol. 2008;51(3):315–9. <a href="https://doi.org/10.1016/j.jacc.2007.09.039" target="_blank">[doi]</a> <em style="color:var(--text-dim);">Systolic area index >1.1 with 97% Sn, 100% Sp.</em></li>
+      <li>Asher CR, Klein AL. <em>Clinical Echocardiography Review: A Self-Assessment Tool.</em> 2nd Edition. Wolters Kluwer, 2015. ISBN: 978-1-4511-9537-8. <em style="color:var(--text-dim);">Klein QBank source.</em></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid var(--border); padding:18px 40px; font-family:var(--mono); font-size:0.62rem; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; background:var(--surface); transition: background 0.3s;">
+  <span>Respirophasic Echo Variation · UAB Cardiology Fellow Board Review · Echo Boards July 14, 2026</span>
+  <span>Vibhu Parcha, MD · torsadesdepointes.github.io · Sources: Garcia 2016 · Geske 2016 · Wang 2025</span>
+</footer>
+<script>
+// ════════════════════════════════════════════════════════════
+// QUIZ DATA
+// ════════════════════════════════════════════════════════════
+const QUESTIONS = [
+  {
+    topic: "TV Doppler",
+    q: "A 58-year-old man with prior cardiac surgery presents with exertional dyspnea, elevated JVP, and ascites. Echocardiogram demonstrates septal bounce and prominent respirophasic variation. Which threshold for tricuspid valve E-wave velocity change with the FIRST beat of inspiration is MOST consistent with constrictive pericarditis?",
+    opts: ["A. >10%","B. >25%","C. >40%","D. >60%"],
+    ans: 2,
+    explain: "Per Geske et al. (JACC 2016), tricuspid valve E-wave velocity increases >40% with the first beat of inspiration in CP. This is a higher threshold than the >25% used for mitral E-wave, because some respiratory augmentation of TV filling (~10–15%) is physiologically normal. The >40% threshold accounts for this baseline physiological variation to identify pathological IV dependence in CP."
+  },
+  {
+    topic: "Annulus Paradoxus",
+    q: "In constrictive pericarditis, the 'annulus paradoxus' refers to which of the following findings on tissue Doppler imaging?",
+    opts: ["A. Medial e' is lower than lateral e' (reversed from normal)","B. Mitral annular e' is preserved or elevated despite elevated filling pressures","C. E/e' ratio is inversely correlated with left ventricular filling pressure","D. The mitral annulus shows paradoxical systolic motion"],
+    ans: 1,
+    explain: "Annulus paradoxus = paradoxically preserved or elevated mitral annular e' velocity despite elevated filling pressures. In CP, the myocardium itself is normal; pericardial constraint redirects filling into the longitudinal plane, enhancing annular motion. Bhella et al. (2011) demonstrated medial e' often >9 cm/s in CP despite elevated LVEDP. This contrasts with RCMP where myocardial disease directly impairs e'. Answer A describes 'annulus reversus' (a related but distinct finding)."
+  },
+  {
+    topic: "Hepatic Vein",
+    q: "Hepatic vein pulsed-wave Doppler in constrictive pericarditis characteristically shows which pattern?",
+    opts: ["A. Inspiratory diastolic reversal with preserved expiratory flow","B. Expiratory diastolic reversal with augmented inspiratory forward flow","C. Blunted S and D waves with no reversal pattern","D. Increased S wave with inspiration and absent D wave"],
+    ans: 1,
+    explain: "In CP, EXPIRATORY diastolic reversal is the pathognomonic finding. During expiration, LV fills more (intrathoracic pressure rises → pulmonary venous flow to LA increases → LA/LV pressure rises), the septum shifts rightward compressing the RV, raising RA and IVC pressure → blood refluxes into hepatic veins during diastole. This is opposite to RCMP (inspiratory diastolic reversal). HV reversal/forward velocity ≥0.79 has Sp 88%, PPV 96% per Mayo Clinic criteria."
+  },
+  {
+    topic: "Hemodynamics",
+    q: "The MOST diagnostically specific hemodynamic catheterization finding for differentiating constrictive pericarditis from restrictive cardiomyopathy is:",
+    opts: ["A. Square root sign on LV pressure tracing","B. Equalization of LVEDP and RVEDP within 5 mmHg","C. Systolic area index >1.1 on simultaneous LV/RV pressure monitoring","D. Kussmaul's sign (RA pressure increases with inspiration)"],
+    ans: 2,
+    explain: "The systolic area index (SAI) = (RV area_insp / LV area_insp) ÷ (RV area_exp / LV area_exp) >1.1 has 97% sensitivity and 100% specificity for CP (Talreja et al., JACC 2008). It quantifies enhanced ventricular interdependence — in CP, RV fills more with inspiration (larger area) while LV fills less (smaller area). Square root sign, diastolic pressure equalization, and Kussmaul's sign can occur in both conditions."
+  },
+  {
+    topic: "2025 Algorithm",
+    q: "Per the 2025 ACC Expert Consensus Statement algorithm, a patient with E/A >0.8, dilated IVC, respirophasic ventricular septal motion, and mitral medial e' of 7.2 cm/s is MOST likely classified as having which diagnosis?",
+    opts: ["A. Definitive constrictive pericarditis","B. Mixed constriction and restriction","C. Restrictive cardiomyopathy","D. Normal variant with exaggerated respiratory response"],
+    ans: 1,
+    explain: "The 2025 ACC diagnostic algorithm (Wang et al., JACC 2025, Figure 12) stratifies medial e' after confirming respirophasic septal motion: >8 cm/s → Constrictive pericarditis; 6–8 cm/s → Mixed constriction and restriction; <6 cm/s → Restrictive cardiomyopathy. A value of 7.2 cm/s falls in the 6–8 range → Mixed. This should prompt additional evaluation including hepatic vein Doppler, CT/CMR for pericardial thickness, and possibly cardiac catheterization."
+  },
+  {
+    topic: "Annulus Reversus",
+    q: "In constrictive pericarditis, 'annulus reversus' refers to which finding, and what is the MECHANISM?",
+    opts: ["A. Medial e' > Lateral e'; due to tethering of the LV lateral wall by the pericardium reducing lateral annular motion","B. Lateral e' > Medial e'; due to enhanced septal motion from ventricular interdependence","C. Medial e' < Lateral e'; due to the septal position between two ventricles","D. Equal medial and lateral e'; due to transmural myocardial involvement"],
+    ans: 0,
+    explain: "Annulus reversus = medial e' ≥ lateral e' (medial/lateral ratio ≥0.91 has Sp 85%, PPV 95% per Mayo Criteria). Normally, lateral e' > medial e' because the ventricular septum is anatomically tethered (influenced by both ventricles). In CP, the lateral pericardium is tethered by adjacent lung and surrounding structures → lateral annular motion is restricted → lateral e' decreases. The medial (septal) annulus remains freer to move longitudinally. See Figure 11 (Wang 2025): medial e' 18 cm/s > lateral e' 14 cm/s in confirmed CP."
+  },
+  {
+    topic: "RCMP — HV",
+    q: "A 52-year-old woman with cardiac amyloidosis develops biventricular diastolic dysfunction (medial e' 4 cm/s, E/e' 22, MV E 1.3 m/s, DT 105 ms, no respirophasic variation). Which hepatic vein finding is MOST expected?",
+    opts: ["A. Normal S ≥ D pattern with small AR wave","B. Expiratory diastolic reversal (classic pericardial finding)","C. Inspiratory diastolic reversal","D. Absent S wave with increased D wave and no reversal"],
+    ans: 2,
+    explain: "In RCMP (here from amyloidosis), inspiratory diastolic reversal is expected. Inspiration increases venous return, but the stiff RV with elevated RVEDP cannot accommodate this increased flow → diastolic pressure exceeds IVC/hepatic vein pressure → flow reversal back into hepatic veins during diastole with inspiration. This is the OPPOSITE of CP (expiratory). This distinction is the single most reliable Doppler sign differentiating CP from RCMP on hepatic vein imaging."
+  },
+  {
+    topic: "Mayo Criteria",
+    q: "Among the individual Mayo Clinic echocardiographic criteria for constrictive pericarditis, which has the HIGHEST sensitivity in surgically confirmed CP (Welch et al.)?",
+    opts: ["A. Medial e' >9 cm/s (Sn 83%)","B. Medial/lateral e' ratio ≥0.91 (Sn 75%)","C. Hepatic vein diastolic reversal ≥0.79 (Sn 76%)","D. Ventricular septal shift (Sn 93%)"],
+    ans: 3,
+    explain: "Per Welch et al. (Circ Cardiovasc Imaging, 2014), ventricular septal shift has the highest sensitivity of 93% for surgically confirmed CP (Sp 69%, PPV 92%, NPV 74%). However, its specificity is only 69%, which limits stand-alone diagnostic use. The combination of criteria substantially improves specificity: criteria ① + ② = Sn 80%, Sp 92%; criteria ① + ③ + ⑤ = Sn 64%, Sp 97%, PPV 99%."
+  },
+  {
+    topic: "PA Pressure",
+    q: "Pulmonary artery systolic pressure (PASP) in constrictive pericarditis is typically:",
+    opts: ["A. Normal (&lt;25 mmHg) in nearly all patients","B. Less than 55 mmHg (mild-moderate elevation, if present)","C. Greater than 55 mmHg in most patients","D. Not evaluable in CP due to tricuspid regurgitation"],
+    ans: 1,
+    explain: "In CP, PA systolic pressure is typically <55 mmHg. This is a helpful distinguishing feature because significant pulmonary hypertension (PASP >55 mmHg) is more common in RCMP, where bilateral failure creates a chronic backward pressure elevation. However, ~1/3 of surgically confirmed CP patients have some degree of pulmonary hypertension. PASP <55 mmHg favors CP when the clinical picture is ambiguous."
+  },
+  {
+    topic: "Hemodynamics",
+    q: "During right and left heart catheterization, simultaneous LV and RV pressure tracings show that during INSPIRATION, the LV systolic pressure curve area DECREASES and the RV systolic pressure curve area INCREASES. This finding BEST supports which diagnosis?",
+    opts: ["A. Restrictive cardiomyopathy (concordant pressure changes)","B. Constrictive pericarditis (discordant pressure changes with SAI >1.1)","C. Cardiac tamponade (equalization of diastolic pressures)","D. Normal physiology (mild respiratory variation)"],
+    ans: 1,
+    explain: "Discordant respirophasic changes in LV and RV systolic pressure curves are the hemodynamic hallmark of CP. During inspiration in CP: RV fills more (increased venous return + IV interdependence) → RV systolic area increases; simultaneously LV fills less (reduced PV→LA gradient + septal shift leftward) → LV systolic area decreases. This discordance is quantified by the systolic area index (SAI = RV area/LV area during insp ÷ RV/LV during exp). SAI >1.1 = 97% Sn, 100% Sp for CP. In RCMP, changes are CONCORDANT (parallel)."
+  },
+  {
+    topic: "Mechanism",
+    q: "The BEST explanation for why mitral valve E-wave velocity decreases during inspiration in constrictive pericarditis is:",
+    opts: ["A. Increased LA compliance reduces the filling pressure gradient","B. Inspiratory reduction in pulmonary venous pressure is NOT transmitted to the LA, decreasing the PV–LA gradient","C. The mitral valve leaflets are tethered by the pericardium and cannot open fully during inspiration","D. Atrial fibrillation reduces left ventricular preload during inspiration"],
+    ans: 1,
+    explain: "Two mechanisms reduce MV E during inspiration in CP, both acting simultaneously: ① The rigid pericardium prevents the inspiratory drop in ITP from being transmitted to the LA. The pulmonary veins (intrathoracic) DO experience this pressure drop → reduced PV–LA gradient → reduced LV filling → reduced MV E. ② The fixed pericardial volume means inspiratory RV enlargement forces a leftward septal shift, mechanically compressing the LV → further reduction in LV filling. Both mechanisms are additive. This is the most fundamental explanation for the core Doppler finding in CP."
+  },
+  {
+    topic: "2025 Algorithm",
+    q: "A patient with respirophasic septal motion, medial e' 9.5 cm/s, annulus reversus confirmed, and HV expiratory diastolic reversal/forward velocity of 0.85 is classified as which diagnosis per the 2025 ACC algorithm?",
+    opts: ["A. Most likely constriction","B. Mixed constriction and restriction","C. Definite constriction","D. Requires further imaging before classification"],
+    ans: 2,
+    explain: "Per the 2025 ACC algorithm (Wang et al., JACC 2025, Figure 12), the combination of: ① Respirophasic ventricular septal motion + ② Medial e' >8 cm/s (here 9.5) → constrictive + ③ Annulus reversus → 'most likely constriction' + ④ HV diastolic expiratory reversal/forward velocity ≥0.8 (here 0.85) → DEFINITE constriction. This combination (criteria 1+2+4) has Sp 99%, PPV 100% for surgically confirmed CP."
+  },
+  {
+    topic: "COPD vs CP",
+    q: "A patient with severe COPD undergoes Doppler evaluation for suspected CP due to exertional dyspnea and elevated JVP. Which finding on superior vena cava (SVC) Doppler MOST helps exclude CP and identify COPD as the cause of the Doppler variation?",
+    opts: ["A. Decreased SVC systolic forward flow velocity with inspiration","B. Markedly increased SVC systolic forward flow velocity with inspiration","C. Expiratory diastolic reversal in the SVC","D. Absent S wave with dominant D wave in the SVC"],
+    ans: 1,
+    explain: "Marked inspiratory augmentation of SVC systolic forward flow velocity is characteristic of exaggerated intrathoracic pressure changes from COPD or severe obesity — NOT from constrictive pericarditis. In CP, despite respirophasic variation in mitral and hepatic flows, SVC systolic flow does NOT show this augmentation. This distinction is important to avoid misdiagnosing severe COPD as CP. Per Geske et al. (JACC 2016), SVC Doppler is a useful additional assessment in this scenario."
+  },
+  {
+    topic: "PV Doppler",
+    q: "Which pulmonary vein Doppler finding, combined with respirophasic mitral variation, BEST supports the diagnosis of constrictive pericarditis (rather than restrictive cardiomyopathy)?",
+    opts: ["A. S < D pattern with AR wave >35 cm/s throughout respiration","B. Peak diastolic flow variation >18% between inspiration and expiration","C. Absent S wave during inspiration with prominent D wave","D. AR wave duration longer than mitral A wave duration"],
+    ans: 1,
+    explain: "Pulmonary vein diastolic (D) flow variation >18% between inspiratory and expiratory beats is suggestive of CP (Geske et al., JACC 2016). This reflects the respirophasic change in the PV–LA gradient caused by ITP changes that cannot be transmitted to the pericardially encased LA. Blunted S wave, AR wave >35 cm/s, and AR duration > MV-A are features more consistent with RCMP, reflecting elevated LVEDP and impaired LA reservoir function."
+  },
+  {
+    topic: "E/e' Paradox",
+    q: "A fellow presents a patient with elevated filling pressures confirmed by catheterization (LVEDP 22 mmHg). Echo shows medial e' 12 cm/s and E/e' of 11. This finding MOST suggests:",
+    opts: ["A. Restrictive cardiomyopathy with preserved longitudinal function","B. Constrictive pericarditis — annulus paradoxus with preserved e' despite elevated LVEDP","C. Normal diastolic function despite the elevated LVEDP","D. Severe mitral regurgitation reducing effective E/e' ratio"],
+    ans: 1,
+    explain: "This is the E/e' paradox of annulus paradoxus in CP. A preserved medial e' (12 cm/s) combined with an E/e' of 11 (normal-low) despite a confirmed LVEDP of 22 mmHg is PARADOXICAL — and is exactly what is expected in CP. Normal myocardium with pericardial constraint → preserved e' → E/e' falsely underestimates filling pressures. Bhella et al. (JACC Cardiovasc Imaging, 2011): E/e' is unreliable for estimating filling pressures in CP precisely because of this mechanism. In RCMP, E/e' reliably tracks LVEDP (both high)."
+  }
+];
+
+let currentQ = 0;
+let answered = 0;
+let score = 0;
+let answerGiven = false;
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const pct = (currentQ / QUESTIONS.length) * 100;
+  document.getElementById('qProgressFill').style.width = pct + '%';
+  document.getElementById('qProgLabel').textContent = `${currentQ} / ${QUESTIONS.length}`;
+  if (answered > 0) {
+    document.getElementById('qScore').textContent = `Score: ${score}/${answered}`;
+  }
+  const card = document.getElementById('quizCard');
+  card.innerHTML = `
+    <div class="quiz-num">
+      <span>Question ${currentQ + 1} of ${QUESTIONS.length}</span>
+      <span class="quiz-topic">${q.topic}</span>
+    </div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts" id="quizOpts">
+      ${q.opts.map((opt, i) => `
+        <div class="quiz-opt" id="opt-${i}" onclick="selectAnswer(${i})">
+          <span class="opt-letter">${['A','B','C','D','E'][i]}.</span>
+          <span>${opt.replace(/^[A-E]\. /,'')}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="quiz-explain" id="quizExplain">
+      <span class="explain-head">Explanation</span>
+      ${q.explain}
+    </div>
+    <div class="quiz-nav">
+      <button class="qbtn" onclick="prevQ()" ${currentQ === 0 ? 'style="opacity:0.3;pointer-events:none;"' : ''}>← Prev</button>
+      <button class="qbtn primary" id="nextBtn" style="display:none;" onclick="nextQ()">Next →</button>
+    </div>
+  `;
+  answerGiven = false;
+}
+
+function selectAnswer(idx) {
+  if (answerGiven) return;
+  answerGiven = true;
+  answered++;
+  const q = QUESTIONS[currentQ];
+  const correct = idx === q.ans;
+  if (correct) score++;
+  document.getElementById('qScore').textContent = `Score: ${score}/${answered}`;
+  document.querySelectorAll('.quiz-opt').forEach((el, i) => {
+    el.classList.add('disabled');
+    if (i === q.ans) el.classList.add('correct');
+    if (i === idx && !correct) el.classList.add('wrong');
+  });
+  document.getElementById('quizExplain').classList.add('show');
+  document.getElementById('nextBtn').style.display = '';
+  document.getElementById('qProgressFill').style.width = ((currentQ + 1) / QUESTIONS.length * 100) + '%';
+}
+
+function nextQ() {
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    // Show complete
+    document.getElementById('quizCard').style.display = 'none';
+    const comp = document.getElementById('quizComplete');
+    comp.classList.add('show');
+    const pct = Math.round((score / QUESTIONS.length) * 100);
+    document.getElementById('finalScore').textContent = `${score} / ${QUESTIONS.length}`;
+    let label = '';
+    if (pct >= 90) { label = 'Excellent! You\'re board-ready. 🏆'; document.getElementById('finalScore').style.color = 'var(--accent-n)'; }
+    else if (pct >= 70) { label = 'Good performance. Review the misses. 📚'; document.getElementById('finalScore').style.color = 'var(--accent-cp)'; }
+    else { label = 'Review the material above, then retake. 🔄'; document.getElementById('finalScore').style.color = 'var(--accent-rc)'; }
+    document.getElementById('finalLabel').textContent = label;
+    document.getElementById('qProgressFill').style.width = '100%';
+    document.getElementById('qProgLabel').textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
+  }
+}
+
+function prevQ() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function resetQuiz() {
+  currentQ = 0; answered = 0; score = 0; answerGiven = false;
+  document.getElementById('quizCard').style.display = '';
+  document.getElementById('quizComplete').classList.remove('show');
+  document.getElementById('qScore').textContent = '';
+  renderQuestion();
+}
+
+// ════════════════════════════════════════════════════════════
+// WAVEFORM DRAWING ENGINE
+// ════════════════════════════════════════════════════════════
+let animating = false;
+let animFrame = null;
+let breathPhase = 0; // 0-1, cycles with sin. 0=full insp, 0.5=full exp
+
+const WAVEFORMS = {
+  // Each: { canvas_id, resp_cursor_id, draw(ctx, w, h, insp) }
+  // insp = 0..1 where 1=full inspiration, 0=full expiration
+};
+
+function drawWave(ctx, w, h, beats, color, lineW=1.8) {
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineW;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  const base = h * 0.88;
+  let x = 8;
+  beats.forEach(b => {
+    // b = array of {dx, dy_from_base} steps
+    b.forEach(pt => {
+      if (x === 8 && b === beats[0]) ctx.moveTo(x, base);
+      ctx.lineTo(x + pt[0], base - pt[1]);
+      x += pt[0];
+    });
+  });
+  ctx.stroke();
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+// Waveform shape generators
+function mvBeat(eAmp, aAmp) {
+  // E wave (triangle) then A wave
+  return [
+    [3, 0],
+    [5, eAmp * 0.8],
+    [4, eAmp],
+    [4, eAmp * 0.5],
+    [3, 0],
+    [4, 0],
+    [3, aAmp * 0.8],
+    [2, aAmp],
+    [2, aAmp * 0.4],
+    [2, 0],
+    [8, 0]
+  ];
+}
+function tvBeat(eAmp, aAmp) { return mvBeat(eAmp, aAmp); }
+function hvBeat(sAmp, dAmp, arAmp) {
+  return [
+    [3, 0], [5, sAmp * 0.9], [4, sAmp], [4, sAmp * 0.4], [3, 0],
+    [3, 0], [4, dAmp * 0.9], [3, dAmp], [4, dAmp * 0.4], [3, 0],
+    [3, -arAmp * 0.8], [2, -arAmp], [2, -arAmp * 0.4], [2, 0],
+    [8, 0]
+  ];
+}
+function pvBeat(sAmp, dAmp, arAmp) {
+  return [
+    [4, sAmp * 0.6], [5, sAmp], [4, sAmp * 0.4], [3, 0],
+    [4, dAmp * 0.6], [5, dAmp], [4, dAmp * 0.4], [3, 0],
+    [3, -arAmp * 0.7], [2, -arAmp], [2, -arAmp * 0.4], [2, 0],
+    [8, 0]
+  ];
+}
+function tdibeat(eAmp, sAmp) {
+  return [
+    [3, eAmp * 0.9], [3, eAmp], [3, eAmp * 0.5], [2, 0],
+    [4, sAmp * 0.7], [3, sAmp], [3, sAmp * 0.4], [2, 0],
+    [6, 0]
+  ];
+}
+
+function getCanvas(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const ctx = el.getContext('2d');
+  const w = el.offsetWidth || 280;
+  const h = el.offsetHeight || 80;
+  el.width = w * window.devicePixelRatio;
+  el.height = h * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  return { ctx, w, h };
+};
+
+function getColor(v) {
+  return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+}
+
+function drawAllWaveforms(insp) {
+  // insp: 0 (full expiration) to 1 (full inspiration)
+  const exp = 1 - insp;
+  const cn = getColor('--accent-n');
+  const ccp = getColor('--accent-cp');
+  const crc = getColor('--accent-rc');
+  const cb = getColor('--text-mid');
+  const base = getColor('--waveform');
+
+  // ── NORMAL MV
+  const c = getCanvas('cv-mv-n');
+  if (c) {
+    const { ctx, w, h } = c;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const eInsp = lerp(35, 42, insp); const eExp = lerp(35, 42, exp);
+    const aInsp = 16; const aExp = 16;
+    renderBeats(ctx, w, h, [
+      mvBeat(eInsp * 0.9, aInsp), mvBeat(eInsp, aInsp),
+      mvBeat(eExp, aExp), mvBeat(eExp * 0.95, aExp)
+    ], cn);
+  }
+
+  // ── NORMAL TV
+  const ct = getCanvas('cv-tv-n');
+  if (ct) {
+    const { ctx, w, h } = ct;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const eInsp = lerp(32, 42, insp); const eExp = lerp(32, 26, insp);
+    renderBeats(ctx, w, h, [
+      tvBeat(eInsp, 14), tvBeat(eInsp * 0.95, 14),
+      tvBeat(eExp, 13), tvBeat(eExp * 0.95, 13)
+    ], getColor('--accent4'));
+  }
+
+  // ── NORMAL HV
+  const chvn = getCanvas('cv-hv-n');
+  if (chvn) {
+    const { ctx, w, h } = chvn;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const sInsp = lerp(30, 38, insp); const dInsp = lerp(25, 32, insp);
+    const sExp  = lerp(30, 23, insp); const dExp  = lerp(25, 20, insp);
+    renderBeats(ctx, w, h, [
+      hvBeat(sInsp, dInsp, 5), hvBeat(sExp, dExp, 5)
+    ], cn);
+  }
+
+  // ── NORMAL PV
+  const cpvn = getCanvas('cv-pv-n');
+  if (cpvn) {
+    const { ctx, w, h } = cpvn;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [pvBeat(36, 28, 6), pvBeat(36, 28, 6), pvBeat(36, 28, 6)], cn);
+  }
+
+  // ── CP MV (E decreases with inspiration)
+  const ccpmv = getCanvas('cv-mv-cp');
+  if (ccpmv) {
+    const { ctx, w, h } = ccpmv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const eInsp = lerp(52, 18, insp); // high when exp, LOW when insp
+    const eExp  = lerp(52, 18, exp);
+    renderBeats(ctx, w, h, [
+      mvBeat(eInsp, 8), mvBeat(eInsp * 0.9, 8),
+      mvBeat(eExp, 9), mvBeat(eExp * 0.95, 9)
+    ], ccp);
+  }
+
+  // ── CP TV (E INCREASES with inspiration, >40%)
+  const ccptv = getCanvas('cv-tv-cp');
+  if (ccptv) {
+    const { ctx, w, h } = ccptv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const eInsp = lerp(20, 58, insp); // LOW when exp, HIGH when insp
+    const eExp  = lerp(20, 58, exp);
+    renderBeats(ctx, w, h, [
+      tvBeat(eInsp, 8), tvBeat(eInsp * 0.95, 8),
+      tvBeat(eExp, 7), tvBeat(eExp * 0.9, 7)
+    ], ccp);
+  }
+
+  // ── CP HV (expiratory diastolic reversal)
+  const ccphv = getCanvas('cv-hv-cp');
+  if (ccphv) {
+    const { ctx, w, h } = ccphv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    // Expiration: forward flow decreased, diastolic REVERSAL
+    const sInsp = lerp(28, 40, insp); const dInsp = lerp(28, 38, insp);
+    const sExp  = lerp(28, 16, insp); const dExp  = lerp(0, 0, insp);
+    const arExp = lerp(0, 22, exp); // AR reversal when expiration
+    renderBeats(ctx, w, h, [
+      hvBeat(sInsp, dInsp, 3),
+      hvBeat(sExp, dExp, arExp)
+    ], ccp);
+  }
+
+  // ── CP PV
+  const ccppv = getCanvas('cv-pv-cp');
+  if (ccppv) {
+    const { ctx, w, h } = ccppv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const sInsp = lerp(22, 18, insp); const dInsp = lerp(32, 28, insp);
+    const sExp  = lerp(22, 12, insp); const dExp  = lerp(32, 36, insp);
+    renderBeats(ctx, w, h, [pvBeat(sInsp, dInsp, 8), pvBeat(sExp, dExp, 12)], ccp);
+  }
+
+  // ── RCMP MV (no variation, tall E)
+  const crcmv = getCanvas('cv-mv-rc');
+  if (crcmv) {
+    const { ctx, w, h } = crcmv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [
+      mvBeat(58, 4), mvBeat(57, 4), mvBeat(58, 4), mvBeat(57, 4)
+    ], crc);
+  }
+
+  // ── RCMP TV (no variation)
+  const crctv = getCanvas('cv-tv-rc');
+  if (crctv) {
+    const { ctx, w, h } = crctv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [
+      tvBeat(50, 4), tvBeat(50, 4), tvBeat(50, 4), tvBeat(50, 4)
+    ], crc);
+  }
+
+  // ── RCMP HV (inspiratory diastolic reversal)
+  const crchv = getCanvas('cv-hv-rc');
+  if (crchv) {
+    const { ctx, w, h } = crchv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    const sInsp = lerp(22, 28, insp);
+    const arInsp = lerp(0, 20, insp); // reversal DURING inspiration
+    const sExp  = lerp(26, 26, insp);
+    renderBeats(ctx, w, h, [
+      hvBeat(sInsp, 0, arInsp),
+      hvBeat(sExp, 24, 4)
+    ], crc);
+  }
+
+  // ── RCMP PV (S<D, no variation)
+  const crcpv = getCanvas('cv-pv-rc');
+  if (crcpv) {
+    const { ctx, w, h } = crcpv;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [pvBeat(14, 40, 16), pvBeat(14, 40, 16), pvBeat(14, 40, 16)], crc);
+  }
+
+  // ── TDI CP (tall e')
+  const ctcp = getCanvas('cv-tdi-cp');
+  if (ctcp) {
+    const { ctx, w, h } = ctcp;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [tdibeat(48, 24), tdibeat(48, 24), tdibeat(48, 24)], ccp);
+  }
+
+  // ── TDI RCMP (low e')
+  const ctrc = getCanvas('cv-tdi-rc');
+  if (ctrc) {
+    const { ctx, w, h } = ctrc;
+    ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+    renderBeats(ctx, w, h, [tdibeat(10, 12), tdibeat(10, 12), tdibeat(10, 12)], crc);
+  }
+
+  // Update resp cursors
+  updateCursors(insp);
+}
+
+function renderBeats(ctx, w, h, beats, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  const baseY = h * 0.86;
+  let x = 6;
+  let started = false;
+  beats.forEach(beat => {
+    let bx = x;
+    beat.forEach(pt => {
+      const nx = bx + pt[0];
+      const ny = baseY - pt[1];
+      if (!started) { ctx.moveTo(bx, baseY); started = true; }
+      ctx.lineTo(nx, ny);
+      bx = nx;
+    });
+    x = bx;
+    if (x > w - 8) return;
+  });
+  ctx.stroke();
+
+  // Draw baseline
+  ctx.strokeStyle = getColor('--border');
+  ctx.lineWidth = 0.8;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(4, baseY);
+  ctx.lineTo(w - 4, baseY);
+  ctx.stroke();
+}
+
+const CURSOR_IDS = [
+  ['rc-mv-n', 'INSP'],['rc-tv-n', 'INSP'],['rc-hv-n', 'INSP'],
+  ['rc-mv-cp', 'INSP'],['rc-tv-cp', 'INSP'],['rc-hv-cp', 'INSP'],['rc-pv-cp','INSP'],
+  ['rc-mv-rc', 'INSP'],['rc-hv-rc', 'INSP']
+];
+
+function updateCursors(insp) {
+  CURSOR_IDS.forEach(([id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const parent = el.parentElement;
+    const w = parent.offsetWidth - 32;
+    const pct = insp * 100;
+    el.style.left = (pct * 0.45) + '%'; // first half = insp
+    el.style.background = insp > 0.5 ? 'var(--insp-c)' : 'var(--exp-c)';
+    el.style.width = '14px';
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// ANIMATION LOOP
+// ════════════════════════════════════════════════════════════
+function animLoop(ts) {
+  if (!animating) return;
+  breathPhase = (breathPhase + 0.004) % 1;
+  // insp = 0..1 sine wave, 0=exp, 1=full insp
+  const insp = (Math.sin(breathPhase * Math.PI * 2 - Math.PI / 2) + 1) / 2;
+  drawAllWaveforms(insp);
+  animFrame = requestAnimationFrame(animLoop);
+}
+
+function toggleAnimation() {
+  animating = !animating;
+  const btn = document.getElementById('animBtn');
+  const label = document.getElementById('animLabel');
+  if (animating) {
+    btn.classList.add('anim-on');
+    label.textContent = 'Animate On';
+    animFrame = requestAnimationFrame(animLoop);
+  } else {
+    btn.classList.remove('anim-on');
+    label.textContent = 'Animate Off';
+    if (animFrame) cancelAnimationFrame(animFrame);
+    drawAllWaveforms(0.5); // static mid-phase
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// THEME TOGGLE
+// ════════════════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.setAttribute('data-theme', 'morning');
+    btn.textContent = '🌙 Dark Mode';
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀ Morning Mode';
+  }
+  // Redraw after theme change
+  setTimeout(() => drawAllWaveforms(0.5), 50);
+}
+
+// ════════════════════════════════════════════════════════════
+// TABS
+// ════════════════════════════════════════════════════════════
+function switchTab(tab) {
+  ['normal','cp','rcmp'].forEach(t => {
+    document.getElementById('tab-' + t).classList.remove('active');
+  });
+  document.getElementById('tab-' + tab).classList.add('active');
+  const btnN  = document.getElementById('tb-n');
+  const btnCP = document.getElementById('tb-cp');
+  const btnRC = document.getElementById('tb-rc');
+  btnN.classList.remove('t-n','t-cp','t-rc');
+  btnCP.classList.remove('t-n','t-cp','t-rc');
+  btnRC.classList.remove('t-n','t-cp','t-rc');
+  if (tab === 'normal') btnN.classList.add('t-n');
+  if (tab === 'cp')     btnCP.classList.add('t-cp');
+  if (tab === 'rcmp')   btnRC.classList.add('t-rc');
+  setTimeout(() => drawAllWaveforms(0.5), 50);
+}
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ════════════════════════════════════════════════════════════
+// SCROLLSPY
+// ════════════════════════════════════════════════════════════
+const SEC_IDS = ['s0','s1','s2','s3','s4','s5','s6','s7'];
+window.addEventListener('scroll', () => {
+  let cur = 0;
+  SEC_IDS.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 200) cur = i;
+  });
+  document.querySelectorAll('.sdot').forEach((d, i) => {
+    d.classList.toggle('active', i === cur);
+  });
+});
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  renderQuestion();
+  setTimeout(() => drawAllWaveforms(0.5), 100);
+});
+window.addEventListener('resize', () => {
+  if (!animating) setTimeout(() => drawAllWaveforms(0.5), 50);
+});
+</script>
+</body>
+</html>
